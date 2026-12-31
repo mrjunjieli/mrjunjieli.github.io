@@ -3,6 +3,16 @@ name: Get Citation Data
 on:
   schedule:
     - cron: '0 8 * * *'
+  # The old page_build hook was for branch-based Pages. The Astro site is
+  # deployed from main. Refresh on releases that change the metrics inputs.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/google_scholar_crawler.yaml
+      - google_scholar_crawler/main.py
+      - google_scholar_crawler/snapshot.json
+      - src/data/papers.json
+      - src/data/scholar-ids.json
   workflow_dispatch:
 
 permissions:

@@ -1,6 +1,6 @@
 # Public research metrics
 
-The existing [Get Citation Data](../.github/workflows/google_scholar_crawler.yaml) job reads the public Google Scholar profile once per day at 08:00 UTC, then checks each linked public repository once. It can also be run from the Actions tab on `main`. Use Python 3.10+ with the standard library.
+The existing [Get Citation Data](../.github/workflows/google_scholar_crawler.yaml) job is scheduled for 08:00 UTC daily. It also runs on `main` releases that change the paper list, ID mapping, initial data, parser, or workflow. A data-branch update cannot trigger another run. Each run reads the public Google Scholar profile once and checks each linked public repository once. It can also be run from the Actions tab on `main`. Use Python 3.10+ with the standard library.
 
 ```sh
 python3 -B -m unittest google_scholar_crawler.test_main
