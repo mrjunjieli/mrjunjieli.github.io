@@ -1,0 +1,163 @@
+---
+import papers from '../data/papers.json';
+import {bibtex,authorLine} from '../lib/publications';
+import {detailURL, isSelected} from '../lib/studies';
+import {profile, translate, type Language} from '../lib/profile';
+import Icon from './Icon.astro';
+import CitationDialog from './CitationDialog.astro';
+interface Props {lang: Language}
+const {lang} = Astro.props;
+const t = translate(lang);
+const filters = [
+  ['all', t('All', '全部'),t('All topics','全部方向')],
+  ['recognition', t('Speaker recognition', '说话人识别'),t('Speaker ID','说话人识别')],
+  ['extraction', t('Separation & enhancement','分离与增强'),t('Separation','分离与增强')],
+  ['security', t('Privacy & security','隐私与安全'),t('Security','隐私与安全')],
+  ['other', t('Other topics','其他方向'),t('Other','其他方向')],
+];
+const searchHint=t('Search title, author, venue…','搜索标题、作者、会议或期刊…');
+---
+<section id="publications" class="section" aria-labelledby="papers-title">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2 id="papers-title">{t('Publications','论文')}<sup>{papers.length}</sup></h2>
+      <a href={profile.scholar} class="text-link"><Icon name="scholar" size={22}/>Google Scholar <Icon name="up-right" size={16}/></a>
+    </div>
+    <div class="paper-tools">
+      <div class="topics" role="group" aria-label={t('Filter by topic','按研究方向筛选')}>
+        {filters.map(([id,label],i)=><button type="button" data-filter={id} aria-pressed={i===0}>{label}</button>)}
+      </div>
+      <label class="topic-select">
+        <select aria-label={t('Filter by topic','按研究方向筛选')} id="topic-filter">
+          {filters.map(([id,,short])=><option value={id}>{short}</option>)}
+        </select>
+        <Icon name="arrow" size={16}/>
+      </label>
+      <label class="search-field">
+        <Icon name="search" size={18}/>
+        <input type="search" id="paper-query" placeholder={t('Search papers…','搜索论文…')} aria-label={searchHint} autocomplete="off" />
+      </label>
+    </div>
+    <div class="papers" id="paper-list">
+      {papers.map(paper => (
+        <article class="paper" lang="en" data-topic={paper.topic} id={`paper-${paper.id}`}
+          data-keywords={[paper.id,paper.id.replaceAll('-',''),paper.id==='attention'?'SEANet':'',paper.book,paper.authors.join(' '),paper.url,paper.arxiv || '',paper.type,filters.find(f=>f[0]===paper.topic)?.[1]].join(' ')}>
+          <div class="venue">
+            <span>{paper.year}</span>
+            <span>{paper.type==='preprint'? t('Preprint','预印本') : paper.venue}</span>
+            {paper.id === 'ai-egg' && <span class="pub-note" lang={t('en','zh-CN')}>{t('AI-EGG · Trial protocol','AI-EGG · 试验方案')}</span>}
+            {paper.program && <span class="pub-note" lang={t('en','zh-CN')}>{t('In the program','已列入会议日程')}</span>}
+          </div>
+          <div class="reference">
+            <h3><a href={paper.url}>{paper.title} <Icon name="up-right" size={16}/></a></h3>
+            <p>{authorLine(paper).map((author,i)=><>{i>0 && ', '}{author===profile.name ? <strong>{author}</strong> : author}{i < (paper.equalContributors ?? 0) && <span>*</span>}</>)}
+              {paper.equalContributors && <span class="equal-note" lang={t('en','zh-CN')}>{t('* Equal contribution','* 共同第一作者')}</span>}
+            </p>
+            <div class="resources" lang={t('en','zh-CN')}>
+              {isSelected(paper.id) && <a class="study-link" href={detailURL(lang,paper.id)}>{t('Study guide','论文解读')}</a>}
+              {(paper.arxiv || paper.pdf) && <a href={paper.pdf || `https://arxiv.org/pdf/${paper.arxiv}`}>PDF</a>}
+              {paper.program && <a href={paper.program}>{t('Program','会议日程')}</a>}
+              {paper.demo && <a href={paper.demo}>{t(paper.id === 'avse' ? 'Challenge' : 'Demo',paper.id === 'avse' ? '比赛' : '演示')}</a>}
+              {paper.code && <a href={paper.code}>{t('Code','代码')}</a>}
+              <button type="button" class="cite" data-bib={bibtex(paper)} aria-haspopup="dialog" aria-label={`BibTeX — ${paper.title}`}><Icon name="cite" size={15}/>BibTeX</button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="paper-status" role="status" aria-live="polite" aria-atomic="true">
+      <span id="paper-count"></span>
+    </div>
+    <div class="empty-state" hidden>
+      <p>{t('No papers match this search.','没有找到匹配的论文。')}</p>
+      <button type="button" class="solid-btn outline-btn" id="clear-search">{t('Clear filters','清除筛选')}</button>
+    </div>
+    <button id="more-papers" type="button" class="solid-btn outline-btn" aria-controls="paper-list" aria-expanded="false" hidden>
+      <span></span><Icon name="arrow" size={18}/>
+    </button>
+  </div>
+  <CitationDialog lang={lang} />
+</section>
+<script>
+  import '../scripts/publications';
+</script>
+
+<style>
+  #publications { background:#f2f1eb; }
+  sup { margin-left:.45em; font-size:.41em; font-weight:590; vertical-align:top; line-height:1.6; color:var(--rust); letter-spacing:-.035em; }
+  .paper-tools,.topics,.search-field,.resources,.resources button { display:flex; align-items:center; }
+  .paper-tools { justify-content:space-between; gap:20px; margin-bottom:24px; }
+  .topics { gap:4px; flex-wrap:wrap; }
+  .topic-select { display:none; }
+  .topics button { padding:11px 15px; font-weight:600; font-size:15px; line-height:1.2; letter-spacing:-.025em; border-radius:30px; transition:background .15s; }
+  .topics button:hover { background:#e2e0d6; }
+  .topics button[aria-pressed=true] { color:#fff; background:var(--ink); }
+  .search-field { width:265px; flex-shrink:0; gap:10px; color:var(--muted); background:var(--paper); border:1px solid #cfcdc3; border-radius:24px; padding-inline:16px; }
+  .search-field:focus-within { outline:2px solid #126879; outline-offset:2px; }
+  .search-field input { border:none; height:43px; background:transparent; padding:0; font-size:14px; width:100%; min-width:0; color:var(--ink); outline:none; }
+  .search-field input::placeholder { color:#65655d; }
+  .paper { display:grid; grid-template-columns: minmax(160px, 18%) 1fr; gap:36px; padding-block:30px 26px; border-top:1px solid #d5d4ca; }
+  .papers { border-bottom:1px solid #d5d4ca; }
+  .paper:target { background:#fff7de; }
+  .venue { display:grid; align-content:start; gap:4px; font-weight:520; font-size:15px; color:var(--muted); }
+  .venue span:first-child { font-size:23px; line-height:1.3; font-weight:690; letter-spacing:-.04em; color:var(--ink); }
+  .pub-note { font-size:13px; color:var(--rust); font-weight:625; }
+  .reference { max-width:940px; }
+  .reference h3 { font-size:clamp(20px,1.67vw,25px); line-height:1.3; font-weight:680; letter-spacing:-.035em; text-wrap:pretty; }
+  .reference h3 a:hover, .resources a:hover,.resources button:hover { color:var(--rust); }
+  .reference h3 a :global(svg) { display:inline-block; vertical-align:baseline; color:var(--rust); }
+  .reference p { margin-top:8px; color:var(--muted); font-size:16px; line-height:1.6; text-wrap:pretty; }
+  .reference strong { color:var(--ink); font-weight:710; }
+  .equal-note { font-size:.82em; margin-left:12px; white-space:nowrap; display:inline-block; }
+  .resources { gap:0 19px; flex-wrap:wrap; margin-top:8px; }
+  .resources a,.resources button { line-height:30px; font-size:14px; font-weight:655; gap:5px; }
+  .resources .study-link { color:var(--rust); }
+  .resources a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .paper-status { width:1px; height:1px; position:absolute; overflow:hidden; clip-path:inset(50%); }
+  .empty-state { text-align:center; padding-top:36px; }
+  .empty-state p { margin-bottom:20px; font-size:18px; }
+  #more-papers { margin:38px auto 0; display:flex; height:50px; }
+  #more-papers[aria-expanded=true] :global(svg) { transform:rotate(180deg); }
+  @media(max-width:1150px) {
+    .paper-tools { flex-wrap:wrap-reverse; }
+    .topics button { font-size:14px; padding:11px; }
+    .search-field { width:235px; }
+  }
+  @media(max-width:980px) {
+    .paper-tools { flex-direction:column-reverse; align-items:start; gap:15px; }
+    .search-field { width:100%; }
+    .search-field input { font-size:16px; }
+    .paper { gap:20px; grid-template-columns:130px 1fr; }
+  }
+  @media(max-width:700px) {
+    .paper { display:block; padding-block:24px 18px; }
+    .venue { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-bottom:8px; font-size:14px; }
+    .venue span:first-child { font-size:17px; }
+    .reference p { font-size:15px; }
+    .topics { display:none; }
+    .topic-select { display:block; flex-shrink:0; position:relative; }
+    .topic-select select {
+      appearance:none; width:135px; border:1px solid #cfcdc3; padding-inline:14px 28px;
+      font-size:16px; letter-spacing:-.025em; height:45px; background:var(--paper); border-radius:36px; cursor:pointer;
+    }
+    .topic-select :global(svg) { position:absolute; right:12px; top:15px; pointer-events:none; }
+    .resources { gap:0 14px; }
+    .resources a,.resources button { line-height:36px; }
+    .section-heading .text-link { font-size:14px; }
+    .section-heading .text-link :global(.icon-scholar) { display:none; }
+    .paper-tools { margin-bottom:18px; flex-direction:row; gap:10px; }
+    .paper-tools .search-field { min-width:0; flex-shrink:1; gap:7px; padding-inline:12px; }
+  }
+  @media(max-width:350px) {
+    .search-field :global(svg) { display:none; }
+    .topic-select select { width:125px; padding-left:10px; }
+  }
+  @media(scripting:none) {
+    .paper-tools,.resources button { display:none; }
+  }
+  @media print {
+    .paper-tools,.resources,#more-papers { display:none !important; }
+    article.paper[hidden] { display:block !important; }
+    .paper { break-inside:avoid; }
+  }
+</style>

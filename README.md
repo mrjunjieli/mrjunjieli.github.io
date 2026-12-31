@@ -1,3 +1,14 @@
+# Junjie Li · Speech AI
+
+The bilingual site uses Astro. Run `npm ci` and `npm run dev` with Node.js 24. Open `/` for English or `/zh/` for Chinese. The production build is generated in `dist/` by `npm run build`.
+
+[English](https://mrjunjieli.github.io/) · [中文](https://mrjunjieli.github.io/zh/) · [Selected research](https://mrjunjieli.github.io/#research) · [Publications](https://mrjunjieli.github.io/#publications)
+
+Edit the [publication records](src/data/papers.json), [bilingual research notes](src/lib/studies.ts) and [profile](src/lib/profile.ts) in the Astro source. The [Pages workflow](.github/workflows/deploy-pages.yml) builds and publishes the site from `main`.
+
+The original Jekyll template guide is preserved below for reference.
+
+---
 
 <h1 align="center">
 AcadHomepage

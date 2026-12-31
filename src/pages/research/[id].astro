@@ -1,0 +1,9 @@
+---
+import StudyPage from '../../components/StudyPage.astro';
+import {selected} from '../../lib/studies';
+
+export function getStaticPaths() {
+  return selected.map(id => ({ params:{id}, props:{id} }));
+}
+---
+<StudyPage id={Astro.props.id} lang="en" />

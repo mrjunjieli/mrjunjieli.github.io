@@ -1,0 +1,50 @@
+---
+import BadgeRack from './BadgeRack.astro';
+import {profile, translate, type Language} from '../lib/profile';
+import Icon from './Icon.astro';
+interface Props {lang: Language}
+const {lang} = Astro.props;
+const t = translate(lang);
+const projects = [
+  ['WeSep','https://github.com/wenet-e2e/wesep',t('Target speaker extraction toolkit','目标说话人提取工具包')],
+  ['WeSpeaker','https://github.com/wenet-e2e/wespeaker',t('Speaker recognition toolkit','说话人识别工具包')],
+  ['ActiveExtract',profile.github+'/ActiveExtract',t('Audio-visual speaker extraction','视听说话人提取')],
+];
+---
+<section id="research" aria-labelledby="research-title" class="section wrap">
+  <BadgeRack lang={lang}/>
+  <div class="open-source" id="open-source">
+    <h3><Icon name="github" size={25}/>{t('Open source','开源项目')}</h3>
+    {projects.map(([name,url,label])=>
+      <a href={url}>
+        <strong>{name} <Icon name="up-right" size={16}/></strong>
+        <span>{label}</span>
+      </a>
+    )}
+  </div>
+</section>
+<style>
+  .open-source strong, .open-source h3 { display:inline-flex; align-items:center; gap:4px; font-weight:700; }
+  .open-source a:hover strong { color:var(--rust); }
+  .open-source {
+    display:grid;
+    grid-template-columns: .85fr 1fr 1fr 1fr;
+    gap:24px;
+    align-items:baseline;
+    border-top:1px solid var(--line); padding-top:42px;
+    margin-top:clamp(24px,2.4vw,40px);
+  }
+  .open-source h3 { font-size:24px; gap:12px; letter-spacing:-.045em; }
+  .open-source a { display:grid; gap:6px; }
+  .open-source strong { font-size:20px; letter-spacing:-.03em; gap:7px; }
+  .open-source span { font-size:15px; color:var(--muted); letter-spacing:-.01em; }
+  @media (max-width:1100px) {
+    .open-source { grid-template-columns:repeat(3,1fr); }
+    .open-source h3 { grid-column:1/-1; }
+  }
+  @media (max-width:700px) {
+    .open-source { grid-template-columns:1fr; gap:22px; padding-top:30px; }
+    .open-source a { gap:3px; }
+
+  }
+</style>

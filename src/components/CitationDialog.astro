@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import {translate, type Language} from '../lib/profile';
+interface Props {lang: Language}
+const t=translate(Astro.props.lang);
+---
+  <dialog id="citation" aria-labelledby="citation-title">
+    <div class="citation-heading">
+      <h3 id="citation-title">{t('Cite this paper','引用这篇论文')}</h3>
+      <form method="dialog"><button type="submit" aria-label={t('Close','关闭')}><Icon name="close" size={22}/></button></form>
+    </div>
+    <textarea lang="en" aria-label="BibTeX" rows="10" readonly spellcheck="false"></textarea>
+    <div class="copy-row">
+      <button type="button" class="solid-btn" id="copy-citation"><Icon name="copy" size={17}/>{t('Copy BibTeX','复制 BibTeX')}</button>
+      <span role="status" id="copy-message"></span>
+    </div>
+  </dialog>
+<script>
+  import '../scripts/citation';
+</script>
+<style>
+  .copy-row,.citation-heading { display:flex; align-items:center; }
+  dialog { margin:auto; padding:clamp(18px,4vw,34px); width:min(680px,93vw); border:none; border-radius:22px; color:var(--ink); background:var(--paper); }
+  dialog::backdrop { background:rgb(20 18 14 / 52%); backdrop-filter:blur(4px); }
+  .citation-heading { justify-content:space-between; margin-bottom:20px; }
+  .citation-heading h3 { font-size:26px; font-weight:730; letter-spacing:-.04em; }
+  .citation-heading button { padding:8px; }
+  textarea { font:14px/1.6 ui-monospace,monospace; width:100%; min-height:150px; height: min(40svh,340px); padding:16px; resize:vertical; color:inherit; border:1px solid var(--line); border-radius:11px; overflow-wrap:anywhere; }
+  .copy-row { margin-top:20px; gap:16px; font-size:14px; }
+  .copy-row button { flex-shrink:0; height:46px; font-size:14px; }
+  @media(max-width:700px) {
+    .copy-row { flex-wrap:wrap; }
+  }
+</style>

@@ -1,3 +1,6 @@
 _site/
+dist/
+.astro/
+node_modules/
 push.sh
 .DS_Store

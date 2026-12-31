@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "types": ["node", "astro/client"] },
+  "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs", "scripts/*.mjs"],
+  "exclude": ["dist"]
+}

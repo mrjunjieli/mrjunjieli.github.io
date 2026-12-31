@@ -1,0 +1,118 @@
+---
+import Icon from './Icon.astro';
+import Studio from './Studio.astro';
+import Research from './Research.astro';
+import Publications from './Publications.astro';
+import About from './About.astro';
+import {profile, translate, type Language} from '../lib/profile';
+import '../styles/portfolio.css';
+
+interface Props { lang: Language }
+const {lang} = Astro.props;
+const t = translate(lang);
+const title = t('Junjie Li · Speech AI Researcher', '李俊杰 Junjie Li · 语音智能研究');
+const description = t(
+  'Junjie Li is a PhD candidate at The Hong Kong Polytechnic University. Listen to his work on speech separation and explore his research on speaker recognition and speech AI.',
+  '我是李俊杰，香港理工大学博士研究生。我研究说话人识别和多模态语音处理。在这里可以试听人声分离效果，查看论文、开源代码和我的经历。'
+);
+const nav = [
+  ['home', t('Home','首页')], ['research', t('Research','研究')],
+  ['publications', t('Publications','论文')], ['about', t('About','关于我')],
+];
+const canonical = new URL(t('/', '/zh/'), Astro.site);
+const structured = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical,
+  mainEntity: {
+    '@type': 'Person', name: profile.name, alternateName: profile.chineseName,
+    url: Astro.site, image: new URL(profile.portrait, Astro.site),
+    jobTitle: 'PhD candidate',
+    affiliation: { '@type':'CollegeOrUniversity', name:'The Hong Kong Polytechnic University', url:profile.polyu },
+    sameAs: [profile.github,profile.scholar,profile.linkedin],
+    knowsAbout: ['Speech separation','Multimodal speech processing','Speaker recognition','Text-to-speech','Audio language models','Speech deepfake detection','Voice anonymization']
+  }
+};
+---
+<!doctype html>
+<html lang={t('en','zh-CN')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL('/zh/', Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/voice.svg" />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(profile.portrait, Astro.site)} />
+    <meta property="og:image:width" content="256" />
+    <meta property="og:image:height" content="256" />
+    <meta name="twitter:image" content={new URL(profile.portrait, Astro.site)} />
+    <meta property="og:image:alt" content={t(profile.name,profile.chineseName)} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)}></script>
+    <script is:inline>
+      const targetLanguage = new URLSearchParams(location.search).get('lang');
+      if (targetLanguage === 'zh' && document.documentElement.lang === 'en') location.replace('/zh/' + location.hash);
+      if (targetLanguage === 'en' && document.documentElement.lang !== 'en') location.replace('/' + location.hash);
+    </script>
+  </head>
+  <body>
+    <a href="#home" class="skip-link">{t('Skip to content','跳到正文')}</a>
+    <header class="masthead">
+      <div class="wrap navigation">
+        <a class="brand" href="#home" aria-label={t('Junjie Li, home','李俊杰，首页')}>
+          <img width="38" height="36" src="/voice.svg" alt=""/>Junjie Li
+        </a>
+        <nav id="site-nav" aria-label={t('Main navigation','主导航')}>
+          {nav.map(([id,label],i) => <a href={`#${id}`} aria-current={i === 0 ? 'location' : undefined}>{label}</a>)}
+        </nav>
+        <div class="nav-actions">
+          <a href={t('/zh/', '/')} class="language" lang={t('zh-CN','en')} hreflang={t('zh-CN','en')}
+            aria-label={t('切换到中文', 'Switch to English')}>
+            <Icon name="globe" size={18}/>{t('中文','EN')}
+          </a>
+          <a class="contact-btn solid-btn" href="#contact">{t('Contact','联系我')} <Icon name="up-right" size={16}/></a>
+          <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label={t('Menu','菜单')}>
+            <Icon name="menu" size={23}/><Icon name="close" size={23}/>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <Studio lang={lang} />
+      <Research lang={lang} />
+      <Publications lang={lang} />
+      <About lang={lang} />
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <h2>{t('Get in touch','联系我')}<span class="accent">.</span></h2>
+            <a class="email-address" href={`mailto:${profile.email}`}>{profile.email}<Icon name="up-right" size={24}/></a>
+          </div>
+          <div class="footer-links">
+            <a href={profile.scholar}>Google Scholar</a>
+            <a href={profile.github}>GitHub</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.rednote}>{t('Xiaohongshu','小红书')}</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span><img width="29" height="29" src="/voice.svg" alt=""/> © {new Date().getFullYear()} Junjie Li</span>
+          <a href="#home">{t('Back to top','回到顶部')} <Icon name="up" size={17}/></a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/navigation';
+    </script>
+  </body>
+</html>

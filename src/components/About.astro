@@ -1,0 +1,163 @@
+---
+import {profile, translate, type Language} from '../lib/profile';
+import Icon from './Icon.astro';
+interface Props {lang: Language}
+const {lang} = Astro.props;
+const t = translate(lang);
+const sections = [
+  {
+    id:'experience', heading:t('Education & experience','教育与研究经历'),
+    entries:[
+      ['2024.05 – '+ t('now','至今'),t('PhD candidate in Electrical and Electronic Engineering, The Hong Kong Polytechnic University','香港理工大学，电机及电子工程学系，博士在读'),profile.polyu],
+      ['2023.04 – 2024.04',t('Research assistant with Haizhou Li and Shuai Wang, The Chinese University of Hong Kong, Shenzhen','香港中文大学（深圳），研究助理，导师为 Haizhou Li 和 Shuai Wang'),'/videos/Junjie_xinyi.mp4',t('Watch demo','演示视频')],
+      ['2022.06 – 2022.12',t('Research intern with Shiliang Zhang, Alibaba DAMO Academy, Hangzhou','阿里巴巴达摩院，杭州，研究实习生，导师为 Shiliang Zhang'),'/pdf/robust_ASR.pdf',t('Read report','研究报告')],
+      ['2021.11 – 2022.01',t('Intern, Huawei ICT, Dongguan','华为 ICT，东莞，实习生')],
+      ['2020.09 – 2023.03',t('Master’s in Computer Technology, Tianjin University','天津大学，计算机技术硕士'),'https://cic.tju.edu.cn/'],
+      ['2016.09 – 2020.06',t('BEng in Computer Science and Technology, Tiangong University','天津工业大学，计算机科学与技术学士'),'https://www.tiangong.edu.cn/'],
+    ],
+  },
+  {
+    id:'news', heading:t('Research news','研究动态'),
+    entries:[
+      ['2026.12',t('SpeakerCard-1M appeared in the IEEE SLT 2026 program as paper #160','SpeakerCard-1M 入选 IEEE SLT 2026，日程编号 160'),'https://attend.ieee.org/slt-2026/program/'],
+      ['2026.11',t('Co-chaired the Real-World AVSE Challenge session at ISCSLP','在 ISCSLP 共同主持真实场景视听语音增强挑战赛专场'),'https://iscslp.org/2026/ISCSLP2026_Program_Book.pdf#page=19'],
+      ['2026.10',t('TS-SP preprint on preserving speaker identity in audio language models','TS-SP 预印本发布，研究语音大模型如何保留说话人身份线索'),'https://arxiv.org/abs/2610.04887'],
+      ['2026.09',t('U³-xi accepted by IEEE TASLP','U³-xi 被 IEEE TASLP 接收'),'https://doi.org/10.1109/TASLPRO.2026.3739133'],
+      ['2026.09',t('Our AI-EGG pilot trial protocol was published in the International Journal of Clinical Trials','AI-EGG 先导随机对照试验方案发表于 International Journal of Clinical Trials'),'https://doi.org/10.18203/2349-3259.ijct20263276'],
+      ['2026.06',t('MeMo accepted by IEEE TASLP','MeMo 被 IEEE TASLP 接收'),'/demo_page/MeMo/index.html'],
+      ['2026.01',t('XI+ accepted by ICASSP 2026','XI+ 被 ICASSP 2026 接收'),'https://doi.org/10.1109/ICASSP55912.2026.11463369'],
+      ['2025.03',t('MoMuSE accepted by ICME 2025','MoMuSE 被 ICME 2025 接收'),'/demo_page/MoMuSE/index.html'],
+      ['2025.02',t('Xi-vector released in WeSpeaker','Xi-vector 在 WeSpeaker 开源'),'https://github.com/wenet-e2e/wespeaker/pull/404'],
+      ['2025.01',t('SEANet accepted by IEEE TASLP','关于选择性听觉注意力的 SEANet 被 IEEE TASLP 接收'),'https://doi.org/10.1109/TASLPRO.2025.3527766'],
+    ]
+  },
+  {
+    id:'honors',heading:t('Honors & awards','荣誉与奖励'),
+    entries:[
+      ['2025',t('Second place, AVSEC-4 Challenge','AVSEC-4 挑战赛第二名'),'https://www.isca-archive.org/avsec_2025/ren25_avsec.html'],
+      ['2023',t('Third place, L3DAS23 Challenge','L3DAS23 挑战赛第三名'),'https://doi.org/10.1109/ICASSP49357.2023.10095854'],
+      ['2021 – 22',t('Kiyoshi Honda Speech Science Scholarship','本多清志言语科学奖学金')],
+      ['2020',t('Outstanding Graduate Award, Tiangong University','天津工业大学优秀毕业生')],
+      ['2018 – 19',t('Merit Student and third-class President’s Scholarship','三好学生、校长三等奖学金')],
+      ['2017 – 18',t('Third-class President’s Scholarship','校长三等奖学金')],
+      ['2016 – 17',t('Merit Student and second-class President’s Scholarship','三好学生、校长二等奖学金')],
+    ]
+  },
+  {
+    id:'activities',heading:t('Conferences & talks','会议与分享'),
+    entries:[
+      ['2026.07',t('ICME, Bangkok, Thailand','ICME，泰国曼谷')],
+      ['2026.05',t('ICASSP, Barcelona, Spain','ICASSP，西班牙巴塞罗那')],
+      ['2025.11',t('Speaker recognition workshop, Shenzhen','声纹研讨会，深圳')],
+      ['2025.06',t('ICME, Nantes, France','ICME，法国南特'),'/images/ICME2025/index.html'],
+      ['2025.01',t('Overview of Self-Supervised Learning','自监督学习综述'),'/pdf/overview_of_SSL.pdf'],
+      ['2024.12',t('IEEE SLT, Macao','IEEE SLT，澳门'),'/images/SLT2024/index.html'],
+      ['2024.11',t('Greater Bay Area Academic Forum, Shenzhen','大湾区学术论坛，深圳'),'/images/haizhou_birthday/index.html'],
+      ['2024.08',t('PolyU Research Student Conference, Hong Kong','香港理工大学研究生会议，香港'),'/images/PRSC/index.html'],
+      ['2024.04',t('ICASSP, Seoul, South Korea','ICASSP，韩国首尔'),'/images/icassp2024/index.html'],
+      ['2024.03',t('ICASSP Preview, Shenzhen','ICASSP 预览会，深圳'),'/images/icassp2024_preview/index.html'],
+      ['2023.12',t('International Doctoral Forum, CUHK','香港中文大学国际博士生论坛'),'/images/CUHK2023/index.html'],
+      ['2023.12',t('MIIS, CUHK-Shenzhen','MIIS 研讨会，香港中文大学（深圳）'),'/images/MIIS2023/index.html'],
+      ['2023.12',t('China Hi-Tech Forum, Shenzhen','中国高新技术论坛，深圳'),'/images/HITECH2023/index.html'],
+    ]
+  },
+  {
+    id:'reviewing',heading:t('Teaching & academic service','教学与学术服务'),
+    entries:[
+      ['2026',t('Co-organizer and session co-chair, ISCSLP Real-World Audio-Visual Speech Enhancement Challenge','ISCSLP 真实场景视听语音增强挑战赛联合组织者、专场主席之一'),'https://real-world-avse.github.io/'],
+      ['2025.12 – 2026.05',t('Teaching assistant, EIE3312 Linear Systems, PolyU','香港理工大学 EIE3312《线性系统》助教')],
+      ['2025.03 – 2025.06',t('Student committee, PolyU Research Student Conference','香港理工大学研究生会议学生委员会成员')],
+      ['2024.09 – 2024.12',t('Teaching assistant, EIE3312 Linear Systems, PolyU','香港理工大学 EIE3312《线性系统》助教')],
+      [t('Reviewer','审稿'), 'IEEE Transactions on Cognitive and Developmental Systems, IEEE Signal Processing Letters, ACM Multimedia Asia, APSIPA ASC'],
+      ['2025 – 26',t('Reviewer, IEEE ICASSP','IEEE ICASSP 审稿人'),'/pdf/ICASSP_Reviewer_Certificates.pdf'],
+      ['2025',t('Reviewer, IEEE ICME','IEEE ICME 审稿人'),'/pdf/ICME_attendence.pdf'],
+    ]
+  },
+];
+---
+<section id="about" class="section wrap" aria-labelledby="about-title">
+  <div class="portrait-stack">
+    <figure class="portrait">
+      <img src={profile.portrait} width="256" height="256" loading="lazy" alt={t('Junjie Li sitting on the grass','李俊杰坐在草地上')}/>
+      <figcaption>Junjie Li <span lang="zh-CN">李俊杰</span></figcaption>
+    </figure>
+  </div>
+  <div class="profile">
+    <h2 id="about-title">{t('About me','关于我')}</h2>
+    <div class="profile-bio">
+      {lang==='en' ? <>
+        <p>I’m Junjie, a PhD candidate at The Hong Kong Polytechnic University, advised by <a href="https://www.polyu.edu.hk/rcpst/people/prof-lee-kong-aik/">Prof. Kong Aik Lee</a> and <a href="https://www.polyu.edu.hk/riqt/people/riqt-people/prof-mak-man-wai/?sc_lang=en">Prof. Man-Wai Mak</a>.</p>
+        <p>At CUHK-Shenzhen, I studied how watching someone’s face helps a machine pick out their voice. Now I work on speaker recognition and ask what audio language models remember about the person behind the words.</p>
+        <p>My other research interests include text-to-speech, voice anonymization and detecting synthetic speech.</p>
+        <p>I contribute to <a href="https://github.com/wenet-e2e/wesep">WeSep</a> and <a href="https://github.com/wenet-e2e/wespeaker">WeSpeaker</a>, and share research notes and AI projects on <a href={profile.rednote}>Xiaohongshu</a>.</p>
+      </> : <>
+        <p>我是李俊杰，在香港理工大学电机及电子工程学系读博，导师是 <a href="https://www.polyu.edu.hk/rcpst/people/prof-lee-kong-aik/">Kong Aik Lee</a> 教授和 <a href="https://www.polyu.edu.hk/riqt/people/riqt-people/prof-mak-man-wai/?sc_lang=en">Man-Wai Mak</a> 教授。</p>
+        <p>在香港中文大学（深圳）做研究助理时，我研究怎么借助口型，从多人对话里提取一个人的声音。现在我也做说话人识别，想弄清楚语音大模型听懂一句话后，还记得多少关于说话人的信息。</p>
+        <p>我也关注语音合成、声音匿名化和伪造语音检测。</p>
+        <p>我参与 <a href="https://github.com/wenet-e2e/wesep">WeSep</a> 和 <a href="https://github.com/wenet-e2e/wespeaker">WeSpeaker</a> 的开发，也在<a href={profile.rednote}>小红书</a>分享科研笔记和 AI 项目。</p>
+      </>}
+    </div>
+    {sections.map(({id,heading,entries}) => (
+      <details id={id}>
+        <summary>{heading}<Icon name="plus" size={20}/></summary>
+        <ul>{entries.map(([date,desc,link,action]) => (
+          <li>
+            <span>{date}</span>
+            <div>
+              {link ? <a href={link}>{desc}{action && <small>{action}</small>} <Icon name="up-right" size={15}/></a> : desc}
+            </div>
+          </li>
+        ))}</ul>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  #about { display:grid; grid-template-columns:.82fr 1.35fr; column-gap:10%; align-items:start; }
+  .portrait-stack { width:min(100%,284px); justify-self:center; padding-top:24px; position:sticky; top:calc(var(--nav-height) + 30px); }
+  .portrait {
+    position:relative;
+    padding:14px 14px 0;
+    background:white;
+    border-radius:3px;
+    transform:rotate(-4deg);
+    box-shadow:0 2px 5px #30271215,0 20px 46px #4931051a;
+  }
+  .portrait::before {
+    content:''; position:absolute; top:-4%; left:29%; z-index:1; width:42%; height:10%;
+    background:rgb(241 184 102 / 57%); transform:rotate(9deg);
+    clip-path:polygon(0 0,100% 0,99% 12%,100% 21%,99% 35%,100% 44%,99% 65%,100% 88%,99% 100%,0 100%,1% 76%,0 69%,1% 42%,0 21%);
+  }
+  .portrait img { width:100%; aspect-ratio:1; object-fit:cover; }
+  figcaption { display:flex; justify-content:center; align-items:baseline; gap:14px; font-family:var(--hand); font-size:clamp(26px,2.7vw,40px); padding:12px 0 16px; font-weight:600; }
+  figcaption span { font-size:.55em; font-family:'Kaiti SC', 'STKaiti', var(--sans); }
+  .profile-bio { margin:28px 0 36px; font-size:clamp(18px,1.45vw,21px); letter-spacing:-.022em; line-height:1.58; color:var(--muted); }
+  .profile-bio:lang(zh) { line-height:1.85; font-size:18px; letter-spacing:0; }
+  .profile-bio p + p { margin-top:16px; }
+  .profile-bio a { color:var(--ink); font-weight:585; text-decoration:underline; text-decoration-color:#f59165; text-underline-offset:4px; text-decoration-thickness:1.5px; }
+  details { border-top:1px solid var(--line); }
+  details:last-child { border-bottom:1px solid var(--line); }
+  summary { display:flex; justify-content:space-between; align-items:center; gap:10px; list-style:none; font-size:clamp(19px,1.5vw,23px); padding:18px 0; font-weight:660; letter-spacing:-.04em; }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover,.profile-bio a:hover,li a:hover { color:var(--rust); }
+  summary :global(svg) { transition:transform .16s; }
+  details[open] summary :global(svg) { transform:rotate(45deg); }
+  ul { list-style:none; padding:8px 0 26px; display:grid; gap:16px; }
+  li { display:grid; grid-template-columns:142px 1fr; align-items:baseline; line-height:1.55; }
+  li span { font-size:14px; font-variant-numeric:tabular-nums; color:var(--muted); }
+  li small { display:inline-block; margin:0 5px; font-weight:600; color:var(--rust); }
+  li :global(svg) { display:inline-block; vertical-align:-.1em; color:var(--rust); }
+  @media(max-width:950px) {
+    #about { column-gap:6%; }
+    .portrait { padding:10px 10px 0; }
+  }
+  @media(max-width:700px) {
+    #about { display:flex; flex-direction:column; gap:52px; }
+    .portrait-stack { position:static; width:min(77%,276px); margin-inline:auto; }
+    .profile { width:100%; }
+    .profile-bio, .profile-bio:lang(zh) { font-size:17px; }
+    li { grid-template-columns:94px minmax(0,1fr); font-size:15px; overflow-wrap:anywhere; }
+    #experience li,#reviewing li { grid-template-columns:1fr; gap:3px; }
+    li span { font-size:13px; }
+  }
+</style>

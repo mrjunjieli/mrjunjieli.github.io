@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import {profile, translate, type Language} from '../lib/profile';
+import {waveform} from '../lib/waveform';
+
+interface Props {lang: Language}
+const {lang} = Astro.props;
+const t = translate(lang);
+const tracks = [
+  ['mix',t('Mix','混音')],['voice-a',t('Voice A','人声 A')],['voice-b',t('Voice B','人声 B')],
+].map(([key,label]) => ({key,label,...waveform(key)}));
+const play = t('Play voice separation demo','播放人声分离示例');
+const pause = t('Pause voice separation demo','暂停人声分离示例');
+const fail = t('This browser could not play the audio. Try the full MeMo demo.','当前浏览器无法播放音频，可打开 MeMo 完整演示。');
+---
+<section id="home" aria-labelledby="name">
+  <div class="wrap" id="listening-demo" data-active-track="0" data-play={play} data-pause={pause} data-error={fail}>
+    <div class="hero">
+      <div class="intro">
+        <p class="hello">
+          {t('Hi, I’m','你好，我是')}
+          <svg aria-hidden="true" viewBox="0 0 45 42" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.4">
+            <path d="M6 21Q7 13 5 5M17 26Q22 16 27 11M24 36Q32 31 40 30"/>
+          </svg>
+        </p>
+        <h1 id="name">{t(profile.name,profile.chineseName)}<span class="name-dot" aria-hidden="true">.</span></h1>
+        <div class="bio">
+          {lang === 'en' ? (
+            <>
+              <p>PhD candidate at <a href={profile.polyu}>The Hong&nbsp;Kong Polytechnic University</a>.</p>
+              <p>I study how machines recognize voices and follow one speaker in a room full of people.</p>
+            </>
+          ) : (
+            <>
+              <p>我在<a href={profile.polyu}>香港理工大学</a>读博，研究语音智能。</p>
+              <p>几个人同时说话时，机器能认出你的声音，再把它单独提取出来吗？</p>
+            </>
+          )}
+        </div>
+        <div class="hero-actions">
+          <a class="solid-btn orange-btn" href="#research">{t('Explore research','了解我的研究')} <Icon name="down" size={19}/></a>
+          <a class="solid-btn outline-btn" href={profile.scholar}><Icon name="scholar" size={21}/>Google Scholar<Icon name="up-right" size={15}/></a>
+        </div>
+        <div class="socials">
+          <a aria-label="GitHub" title="GitHub" href={profile.github}><Icon name="github" size={23}/></a>
+          <a aria-label="LinkedIn" title="LinkedIn" href={profile.linkedin}><Icon name="linkedin" size={23}/></a>
+          <a aria-label={t('Email Junjie','发邮件给李俊杰')} title={profile.email} href={`mailto:${profile.email}`}><Icon name="mail" size={24}/></a>
+          <span class="location"><Icon name="pin" size={17}/>{t('Hong Kong','中国香港')}</span>
+        </div>
+      </div>
+      <div class="illustration">
+        <button type="button" class="computer" data-play-toggle aria-label={play} aria-controls="demo-controls">
+          <img class="workstation" src="/studio/workstation.webp" width="1254" height="1254" alt={t('Pixel portrait of Junjie Li in a Hong Kong recording studio on a vintage computer screen','复古电脑屏幕中，李俊杰戴着耳机，身后是香港夜景')} fetchpriority="high"/>
+          <svg aria-hidden="true" class="studio-scope" viewBox="0 0 1254 1254">
+            <path d="M185 344 367 361 362 491 180 483Z" fill="#0a2739" />
+            <g fill="none" stroke-width="4" stroke-linecap="square" transform="matrix(1 .067 -.025 1 191 391)">
+              <path data-signal="1" stroke="#32f7eb" />
+              <path data-signal="2" stroke="#ff9d3e" transform="translate(0 54)" />
+            </g>
+          </svg>
+          <span class="crt-light" aria-hidden="true"></span>
+          <span class="hardware-key" aria-hidden="true"><Icon name="pause"/></span>
+          <svg class="play-arrow" aria-hidden="true" viewBox="0 0 150 90" fill="none">
+            <path d="M137 84 Q115 17 9 10 M24 3 7 10l14 12"/>
+          </svg>
+          <span class="play-note" aria-hidden="true">
+            <span class="idle-note">{t('Press play!','点我试听')}</span>
+            <span class="playing-note">{t('Listening…','正在播放')}</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div id="demo-controls" class="demo-deck" role="group" aria-label={t('MeMo speech separation','MeMo 人声分离试听')}>
+      <button type="button" class="play-toggle" data-play-toggle aria-label={play}>
+        <Icon name="play" size={26}/><Icon name="pause" size={26}/>
+      </button>
+      <div class="demo-caption">
+        <h2>{t('Hear the difference','听听分离前后')}</h2>
+        <a href="/demo_page/MeMo/index.html#demo">{t('MeMo voice separation','MeMo 人声分离演示')} <Icon name="up-right" size={13}/></a>
+      </div>
+      <div class="transport">
+        <div class="waveform">
+          {tracks.map(({path},i) => <svg class="wave" data-wave={i} viewBox="0 0 448 48" preserveAspectRatio="none" aria-hidden="true">
+            <path id={`wave-${i}`} d={path} />
+            <use class="elapsed" href={`#wave-${i}`} />
+          </svg>)}
+          <span class="needle" aria-hidden="true"></span>
+          <input type="range" id="demo-seek" aria-label={t('Playback position in seconds','播放位置（秒）')} min="0" max={tracks[0].duration} step="0.01" value="0" />
+        </div>
+        <div class="counter"><span id="demo-time">0:00</span> / 0:{Math.floor(tracks[0].duration)}</div>
+      </div>
+      <div class="sound-modes" role="group" aria-label={t('Choose a voice to hear','切换试听音轨')}>
+        {tracks.map(({key,label}, i) => (
+          <button type="button" class="sound-mode" data-track={i} data-src={`/audio/${key}.wav`} aria-pressed={i === 0}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <p id="demo-error" role="status"></p>
+    </div>
+    <noscript>
+      {tracks.map(({key,label}) => <p><a href={`/audio/${key}.wav`}>{label} (WAV)</a></p>)}
+    </noscript>
+  </div>
+</section>
+<script>
+  import '../scripts/player';
+</script>

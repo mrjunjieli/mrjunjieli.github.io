@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import {translate, type Language} from '../lib/profile';
+import {studyList, formatValue} from '../lib/studies';
+import '../styles/badges.css';
+
+interface Props {lang:Language}
+const {lang}=Astro.props;
+const t=translate(lang);
+const studies=studyList(lang);
+---
+<div class="badge-rack" role="region" aria-labelledby="research-title" aria-roledescription={t('carousel','轮播')}>
+  <div class="rack-heading">
+    <h2 id="research-title">{t('Selected research','代表研究')}</h2>
+    <div class="rack-controls">
+      <span class="rack-count" role="status" aria-live="polite" aria-atomic="true">
+        <span data-range>1–3</span><span class="count-total"> / {studies.length}</span>
+      </span>
+      <button type="button" data-move="-1" aria-controls="paper-badges" aria-label={t('Previous papers','上一组论文')}><Icon name="left" size={22}/></button>
+      <button type="button" data-move="1" aria-controls="paper-badges" aria-label={t('Next papers','下一组论文')}><Icon name="right" size={22}/></button>
+    </div>
+  </div>
+  <div class="rack-frame">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="rack-window" id="paper-badges" tabindex="-1">
+      {studies.map(({id,index,name,question,image,summary,paper,href,hue,benchmark})=>{
+        const [condition,before,after]=benchmark.comparisons[0];
+        return (
+          <article class="badge-slot" id={'study-'+id} data-hue={hue} aria-label={name+' · '+paper.venue+' '+paper.year}>
+            <div class="pendulum">
+              <div class="lanyard" aria-hidden="true">
+                <i class="strap"></i><i class="strap"></i>
+                <i class="loop"></i><i class="clip"></i>
+              </div>
+              <div class="pass">
+                <a class="face pass-front" href={href} data-turn aria-controls={'summary-'+id}
+                   data-label={t('Flip for the findings','翻看摘要')+' · '+name} draggable="false">
+                  <span class="insert">
+                    <span class="pass-band">
+                      <span>{paper.venue}</span>
+                      <span>{paper.type==='preprint' && t('Preprint · ','预印本 · ')}{paper.year}</span>
+                    </span>
+                    <img src={image} alt="" width="960" height="540" loading={index<3?'eager':'lazy'}
+                      fetchpriority="low" draggable="false" />
+                    <span class="face-body">
+                      <span class="pass-title">{name}</span>
+                      <span class="pass-question">{lang==='zh'
+                        ? question.split(/(?<=，)/u).map(line=><span>{line}</span>)
+                        : question}</span>
+                      <span class="pass-foot">
+                        <span class="pass-wave" aria-hidden="true">
+                          {Array.from([3,6,10,7,15,24,9,14,19,9,5,14,8,4,9,16,22,8,13,18,7,11,6,3],(v,i)=>
+                            <i style={'--bar:'+ (3+(v+index*(i%4+1))%23)+'px'}></i>
+                          )}
+                        </span>
+                        <span class="flip-hint"><Icon name="flip" size={19}/>{t('Flip card','翻看摘要')}</span>
+                        <span class="fallback-hint">{t('Read study','阅读解读')} <Icon name="right" size={16}/></span>
+                      </span>
+                    </span>
+                  </span>
+                </a>
+                <div class="face pass-back" id={'summary-'+id} inert>
+                  <div class="insert">
+                    <a href={href} class="read-study" aria-label={t('Explore the study','查看方法与实验')+' · '+name}
+                       aria-describedby={'note-'+id+' score-'+id} draggable="false">
+                      <span class="pass-band"><span>{paper.venue} · {paper.year}</span></span>
+                      <span class="face-body">
+                        <span class="pass-title">{name}</span>
+                        <span class="summary" id={'note-'+id}>{summary}</span>
+                        <span class="pass-result" id={'score-'+id}>
+                          <span class="result-label">{condition} · {benchmark.metric} {benchmark.metric==='EER'?'↓':'↑'}</span>
+                          <span class="result-change">
+                            <span><span class="sr-label">{benchmark.variants[0]} </span>{formatValue(before,benchmark)}</span><Icon name="right" size={18}/>
+                            <strong><span class="sr-label">{benchmark.variants[1]} </span>{formatValue(after,benchmark)}</strong>
+                          </span>
+                        </span>
+                        <span class="read-link">{t('Explore the study','查看方法与实验')} <Icon name="right" size={18}/></span>
+                      </span>
+                    </a>
+                    <button type="button" class="unflip" aria-label={t('Turn back to cover','翻回正面')+' · '+name}>
+                      <Icon name="flip" size={20}/>{t('Flip back','翻回')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  </div>
+  <div class="rack-tail">
+    <div class="rack-pages" role="group" aria-label={t('Jump to papers','选择论文组')}></div>
+    <a class="text-link" href="#publications">{t('All publications','全部论文')} <Icon name="down" size={17}/></a>
+  </div>
+</div>
+<script>
+  import '../scripts/badges';
+</script>
