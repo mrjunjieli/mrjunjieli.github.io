@@ -1,0 +1,94 @@
+---
+import {translate, type Language} from '../lib/profile';
+import {weavePaths} from '../lib/voices';
+
+interface Props {lang: Language}
+const t = translate(Astro.props.lang);
+const separate=t('Separate voices','分开人声');
+const weave=t('Mix voices','重新混合');
+---
+<figure class="voice-weave" aria-labelledby="voices-heading">
+  <figcaption>
+    <span id="voices-heading">{t('Two voices, one room','两个人同时说话')}<span class="accent">.</span></span>
+    <p>{t('Two people speak at once. Give each voice its own track.', '把一段录音分成两条音轨，每条只留下一个人的声音。')}</p>
+    <button type="button" aria-pressed="false" hidden data-separate={separate} data-weave={weave} aria-controls="voice-drawing">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="fork" d="M2 12H6C11 12 11 5 16 5H22M18 1.5 22 5 18 8.5M6 12C11 12 11 19 16 19H22M18 15.5 22 19 18 22.5" />
+        <path class="join" d="M2 5H5C10 5 10 12 15 12H22M2 19H5C10 19 10 12 15 12M18 8 22 12 18 16" />
+      </svg>
+      <span>{separate}</span>
+    </button>
+  </figcaption>
+  <svg id="voice-drawing" viewBox="0 0 2400 320" preserveAspectRatio="none" role="img"
+       aria-label={t('Two illustrated sound waves, orange and teal, cross and then move apart.','橙色和青绿色的两股声波相遇、交织，再分开。')}
+       data-split={t('The two waves now travel along separate paths.','两股声波沿各自的轨迹起伏。')}>
+    {['amber','jade'].map((color,i) => (
+      <g class={color}>
+        {weavePaths(i).map(d=><path d={d} vector-effect="non-scaling-stroke" />)}
+      </g>
+    ))}
+    <g class="tracers" visibility="hidden">
+      <circle class="amber" r="12" />
+      <circle class="jade" r="12" />
+    </g>
+  </svg>
+</figure>
+<style>
+  .voice-weave {
+    margin:0;
+
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(260px,31%) minmax(0,1fr);
+    gap:clamp(24px,4vw,65px);
+    align-items:center;
+    padding-block:clamp(21px,2.4vw,33px);
+  }
+  figcaption { display:flex; flex-direction:column; align-items:start; }
+  figcaption p { color:var(--muted); line-height:1.52; font-size:clamp(15px,1.16vw,17px); margin-top:8px; text-wrap:pretty; }
+  #voices-heading { font-size:clamp(20px,1.7vw,27px); font-weight:750; letter-spacing:-.045em; line-height:1.22; }
+  #voices-heading:lang(zh) { font-size:clamp(21px,1.8vw,27px); letter-spacing:-.02em; }
+  button {
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--rust); font-size:15px; font-weight:640; margin-top:4px;
+    letter-spacing:-.015em; min-height:41px; margin-bottom:-7px;
+  }
+  button::after { content:''; position:absolute; inset:0; }
+  button svg { color:var(--rust); }
+  .join, .separated .fork { display:none; }
+  .separated .join { display:block; }
+  button:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
+  button:focus-visible { outline-offset:1px; }
+  #voice-drawing {
+    width:100%; height:clamp(86px,11.4svh,122px);
+    pointer-events:none; user-select:none; overflow:visible; isolation:isolate;
+  }
+  .amber { color:#f44b0c; }
+  .jade { color:#008784; }
+  #voice-drawing path {
+    stroke:currentColor; stroke-width:1.14; stroke-linecap:round;
+    stroke-linejoin:round; opacity:.67; fill:none;
+  }
+  #voice-drawing g.jade { mix-blend-mode:multiply; }
+  .tracers circle { fill:currentColor; stroke:var(--paper); stroke-width:5; }
+  @media(max-width:900px) {
+    #voices-heading { font-size:19px; }
+    #voice-drawing path { stroke-width:.95; }
+  }
+  @media(max-width:700px) {
+    .voice-weave { grid-template-columns:1fr; gap:12px; padding-block:10px 20px; }
+    figcaption { display:grid; grid-template-columns:auto auto; align-items:center; justify-content:space-between; gap:4px 8px; }
+    figcaption p { margin:0; grid-column:1/-1; grid-row:2; font-size:14px; line-height:1.45; }
+    figcaption button { justify-self:end; }
+    #voices-heading { font-size:clamp(16px,4.6vw,22px); }
+    button { gap:6px; font-size:14px; margin:0; }
+    #voice-drawing { height:clamp(88px,24vw,120px); }
+    #voice-drawing path { stroke-width:.88; }
+    button svg { width:17px; }
+  }
+  @media(max-width:365px) {
+    .voice-weave { gap:0; padding-block:10px; }
+    button { font-size:13px; gap:4px; }
+    button svg { width:15px; }
+  }
+</style>

@@ -1,0 +1,519 @@
+{
+  "u3-xi": {
+    "institutions": [
+      "The Hong Kong Polytechnic University"
+    ],
+    "source": "https://arxiv.org/pdf/2601.15719",
+    "figure": {
+      "number": "Fig. 3",
+      "page": 5,
+      "alt": "Transformer-based uncertainty estimation with a precision matrix for each attention head.",
+      "width": 1461,
+      "height": 997
+    }
+  },
+  "memo": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "The Chinese University of Hong Kong",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "Nanjing University",
+      "Alibaba Group"
+    ],
+    "source": "https://arxiv.org/pdf/2507.15294",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 3,
+      "alt": "MeMo speaker extraction with a speaker memory bank and a contextual memory bank.",
+      "width": 1461,
+      "height": 497
+    }
+  },
+  "ts-sp": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "The University of Hong Kong",
+      "National University of Singapore"
+    ],
+    "source": "https://arxiv.org/pdf/2610.04887",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "TS-SP training stages for learning speaker representations and pairwise verification decisions.",
+      "width": 1461,
+      "height": 475
+    }
+  },
+  "xi-plus": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "Nanyang Technological University",
+      "National University of Singapore"
+    ],
+    "source": "https://arxiv.org/pdf/2509.05993",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "XI+ speaker embedding architecture with temporal modeling and uncertainty supervision.",
+      "width": 1414,
+      "height": 1786
+    }
+  },
+  "ai-egg": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "Hangzhou City University",
+      "China Medical University",
+      "The University of Manchester"
+    ],
+    "source": "https://www.ijclinicaltrials.com/index.php/ijct/article/download/1042/559",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 4,
+      "alt": "AI-EGG pilot study flow from recruitment and randomization through follow-up and analysis.",
+      "width": 1461,
+      "height": 1750
+    }
+  },
+  "back-end": {
+    "institutions": [
+      "The Hong Kong Polytechnic University"
+    ],
+    "source": "https://arxiv.org/pdf/2609.01221",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 4,
+      "alt": "Vox1-H score distributions for conventional and uncertainty-aware adaptive score normalization.",
+      "width": 1461,
+      "height": 576
+    }
+  },
+  "robust": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "The University of Melbourne"
+    ],
+    "source": "https://arxiv.org/pdf/2607.04937",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 3,
+      "alt": "Cosine similarity to class prototypes across five levels of speaker classification difficulty.",
+      "width": 1461,
+      "height": 745
+    }
+  },
+  "tokens": {
+    "institutions": [
+      "The Hong Kong Polytechnic University"
+    ],
+    "source": "https://arxiv.org/pdf/2607.07579",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 2,
+      "alt": "Cross-feature knowledge distillation from a filterbank teacher to a discrete audio token student.",
+      "width": 1461,
+      "height": 384
+    }
+  },
+  "qamo": {
+    "institutions": [
+      "Nanyang Technological University",
+      "National University of Singapore",
+      "The Hong Kong Polytechnic University"
+    ],
+    "source": "https://arxiv.org/pdf/2509.20679",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 1,
+      "alt": "Single-centroid one-class learning compared with QAMO quality-aware centroids for speech deepfake detection.",
+      "width": 1461,
+      "height": 771
+    }
+  },
+  "emoeus": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "The University of Hong Kong"
+    ],
+    "source": "https://arxiv.org/pdf/2607.18336",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "EmoEUS fusion of text, audio and visual features with explicit uncertainty supervision.",
+      "width": 1461,
+      "height": 496
+    }
+  },
+  "factorization": {
+    "institutions": [
+      "The Hong Kong Polytechnic University"
+    ],
+    "source": "https://api.openalex.org/works/W7155043528",
+    "program": "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=5129",
+    "figure": {
+      "method": "https://doi.org/10.1109/ICASSP55912.2026.11462695",
+      "alt": "Two paths estimate the mean and variance of speech frames separately using state space duality (SSD) and a mixture of experts (MoE).",
+      "width": 640,
+      "height": 260
+    }
+  },
+  "ecsa": {
+    "institutions": [
+      "Tianjin University",
+      "The Hong Kong Polytechnic University",
+      "Nanjing University of Posts and Telecommunications",
+      "Suzhou Zhiyan Information Technology Co., Ltd.",
+      "Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences"
+    ],
+    "source": "https://api.openalex.org/works/W7155031745",
+    "program": "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=12590",
+    "figure": {
+      "method": "https://doi.org/10.1109/ICASSP55912.2026.11463860",
+      "alt": "For emotion-preserving speaker anonymization, the static branch uses soft labels across the dataset and the dynamic branch uses residuals from each utterance.",
+      "width": 640,
+      "height": 260
+    }
+  },
+  "gradient": {
+    "institutions": [
+      "Nanyang Technological University",
+      "National University of Singapore",
+      "The Hong Kong Polytechnic University"
+    ],
+    "source": "https://arxiv.org/pdf/2509.20682",
+    "figure": {
+      "number": "Fig. 3",
+      "page": 2,
+      "alt": "XLSR-Conformer-TCM loss surfaces for original and augmented speech",
+      "width": 1451,
+      "height": 651
+    }
+  },
+  "emoshift": {
+    "institutions": [
+      "The Chinese University of Hong Kong, Shenzhen",
+      "The Hong Kong Polytechnic University",
+      "Tianjin University"
+    ],
+    "source": "https://arxiv.org/pdf/2601.22873",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 2,
+      "alt": "The EmoSteer layer in the EmoShift speech synthesis model",
+      "width": 1451,
+      "height": 630
+    }
+  },
+  "i4u": {
+    "institutions": [
+      "Microsoft",
+      "The Hong Kong Polytechnic University",
+      "University of Eastern Finland",
+      "Korea Advanced Institute of Science and Technology",
+      "Nanjing University"
+    ],
+    "source": "https://www.isca-archive.org/odyssey_2026/colibro26_odyssey.pdf",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "Multi2dCoTNet training and inference paths for speaker recognition",
+      "width": 1451,
+      "height": 500
+    }
+  },
+  "preference": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "Brno University of Technology",
+      "Tsinghua University",
+      "National Taiwan University",
+      "Kyoto University"
+    ],
+    "source": "https://arxiv.org/pdf/2608.24730",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 3,
+      "alt": "Error-augmented preference pairs, judge adaptation and margin-calibrated fusion",
+      "width": 1451,
+      "height": 512
+    }
+  },
+  "speakercard": {
+    "institutions": [
+      "Brno University of Technology",
+      "Peking University",
+      "Xiaomi",
+      "Athens University of Economics and Business",
+      "The Hong Kong Polytechnic University",
+      "Nanjing University"
+    ],
+    "source": "https://arxiv.org/pdf/2606.03283",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 3,
+      "alt": "SpeakerCard-1M construction, quality control and evaluation",
+      "width": 1451,
+      "height": 824
+    }
+  },
+  "avse": {
+    "institutions": [
+      "Tsinghua University",
+      "National Taiwan University",
+      "The Hong Kong Polytechnic University",
+      "Carnegie Mellon University",
+      "Ohio State University",
+      "Wuhan University",
+      "NVIDIA",
+      "Nagoya University",
+      "Academia Sinica",
+      "The Chinese University of Hong Kong, Shenzhen"
+    ],
+    "source": "https://arxiv.org/pdf/2608.23759",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "Video degradation and far-field conditions in Track 2 of the real-world AVSE challenge",
+      "width": 1451,
+      "height": 1509
+    }
+  },
+  "momuse": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "Shenzhen Research Institute of Big Data",
+      "The Chinese University of Hong Kong, Shenzhen"
+    ],
+    "source": "https://arxiv.org/pdf/2412.08247",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 2,
+      "alt": "MoMuSE, its speaker extractor and its anchor speaker embedding update module",
+      "width": 1451,
+      "height": 514
+    }
+  },
+  "attention": {
+    "institutions": [
+      "National University of Singapore",
+      "University of Science and Technology Beijing",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "Shenzhen Research Institute of Big Data",
+      "University of Bremen"
+    ],
+    "source": "https://arxiv.org/pdf/2404.18501",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 1,
+      "alt": "Target extraction and noise subtraction using reverse selective auditory attention",
+      "width": 1451,
+      "height": 893
+    }
+  },
+  "multi-level": {
+    "institutions": [
+      "Northeastern University, China",
+      "Shenzhen Research Institute of Big Data",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "The Hong Kong Polytechnic University",
+      "Tencent",
+      "University of Bremen",
+      "National University of Singapore"
+    ],
+    "source": "https://arxiv.org/pdf/2410.16059",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "Speaker extraction with spectral, frame-level and utterance-level reference features",
+      "width": 1451,
+      "height": 421
+    }
+  },
+  "bav-mossformer2": {
+    "institutions": [
+      "National Taiwan University",
+      "Tsinghua University",
+      "The Hong Kong Polytechnic University",
+      "Academia Sinica",
+      "Yuan Ze University"
+    ],
+    "source": "https://www.isca-archive.org/avsec_2025/ren25_avsec.pdf",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "BAV-MossFormer2 with dual-channel encoding and adaptive audio-visual fusion",
+      "width": 1451,
+      "height": 342
+    }
+  },
+  "gnn": {
+    "institutions": [
+      "The Chinese University of Hong Kong, Shenzhen",
+      "The Hong Kong Polytechnic University",
+      "University of Electronic Science and Technology of China"
+    ],
+    "source": "https://arxiv.org/pdf/2506.21682",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 4,
+      "alt": "Probing language model representations with GNN, message passing and MLP controls",
+      "width": 1451,
+      "height": 873
+    }
+  },
+  "activeextract": {
+    "institutions": [
+      "Shenzhen Research Institute of Big Data",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "National University of Singapore"
+    ],
+    "source": "https://arxiv.org/pdf/2309.08408",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 2,
+      "alt": "ActiveExtract combines audio-visual active speaker detection with target speaker extraction.",
+      "width": 1451,
+      "height": 448
+    }
+  },
+  "enrollment": {
+    "institutions": [
+      "The Hong Kong Polytechnic University",
+      "Shenzhen Research Institute of Big Data",
+      "The Chinese University of Hong Kong, Shenzhen"
+    ],
+    "source": "https://arxiv.org/pdf/2409.09589",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "Target speaker extraction with enrollment speech augmentation.",
+      "width": 1451,
+      "height": 590
+    }
+  },
+  "wesep": {
+    "institutions": [
+      "Shenzhen Research Institute of Big Data",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "Shanghai Jiao Tong University",
+      "Tencent AI Lab",
+      "WeNet Open Source Community"
+    ],
+    "source": "https://arxiv.org/pdf/2409.15799",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "WeSep architecture with a target cue encoder and a speech extraction network.",
+      "width": 1451,
+      "height": 711
+    }
+  },
+  "target-confusion": {
+    "institutions": [
+      "Shanghai Jiao Tong University",
+      "Shenzhen Research Institute of Big Data",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "The Hong Kong Polytechnic University",
+      "Northeastern University"
+    ],
+    "source": "https://api.openalex.org/works/W4406462045",
+    "figure": {
+      "method": "https://doi.org/10.1109/SLT61566.2024.10832179",
+      "alt": "Two branches model target and interfering speech. Target Confusion Rectification (TCR) corrects the selection when the wrong speaker is extracted.",
+      "width": 640,
+      "height": 260
+    }
+  },
+  "gaze": {
+    "institutions": [
+      "Xinjiang University",
+      "Shenzhen Research Institute of Big Data",
+      "National University of Singapore",
+      "The Chinese University of Hong Kong, Shenzhen"
+    ],
+    "source": "https://api.openalex.org/works/W4402715968",
+    "figure": {
+      "demo": "https://baixf-xyz.github.io/eyetracker/",
+      "credit": "Hongli Yang",
+      "alt": "In the authors’ demo, the green frame marks the person selected by gaze. The system isolates that speaker’s voice from the mixture.",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "davse": {
+    "institutions": [
+      "Tianjin University",
+      "National University of Singapore",
+      "Shenzhen Research Institute of Big Data"
+    ],
+    "source": "https://arxiv.org/pdf/2306.02625",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "Four architectures for visual speaker identity and lip synchronization.",
+      "width": 1451,
+      "height": 916
+    }
+  },
+  "l3das": {
+    "institutions": [
+      "Tianjin University",
+      "The Chinese University of Hong Kong, Shenzhen",
+      "Huiyan Technology (Tianjin) Co., Ltd.",
+      "University of Science and Technology Beijing"
+    ],
+    "source": "https://confcats-event-sessions.s3.amazonaws.com/icassp23/papers/6925.pdf",
+    "program": "https://2023.ieeeicassp.org/wp-content/uploads/sites/443/icassp-2023-program_23.pdf#page=105",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 1,
+      "alt": "Stream-attention U-Net for multichannel speech enhancement",
+      "width": 1428,
+      "height": 768
+    }
+  },
+  "vcse": {
+    "institutions": [
+      "Tianjin University",
+      "National University of Singapore",
+      "Japan Advanced Institute of Science and Technology"
+    ],
+    "source": "https://arxiv.org/pdf/2210.06177",
+    "figure": {
+      "number": "Fig. 1",
+      "page": 2,
+      "alt": "VCSE combines audio-visual and audio-contextual extraction modules.",
+      "width": 1451,
+      "height": 590
+    }
+  },
+  "dmc-aec": {
+    "institutions": [
+      "Tianjin University",
+      "National University of Singapore",
+      "Huiyan Technology (Tianjin) Co., Ltd.",
+      "Japan Advanced Institute of Science and Technology"
+    ],
+    "source": "https://www.colips.org/conferences/iscslp2022/Proceedings/papers/ISCSLP2022_P036.pdf",
+    "figure": {
+      "number": "Fig. 2",
+      "page": 2,
+      "alt": "DMC-AEC stages for echo estimation, echo cancellation and noise suppression",
+      "width": 1464,
+      "height": 696
+    }
+  },
+  "bottleneck": {
+    "institutions": [
+      "Tiangong University"
+    ],
+    "source": "https://arxiv.org/pdf/1911.03722",
+    "figure": {
+      "number": "Fig. 8",
+      "page": 12,
+      "alt": "Information planes of fully connected layers on MNIST and Fashion-MNIST.",
+      "width": 1451,
+      "height": 1205
+    }
+  }
+}

@@ -32,7 +32,16 @@ jobs:
           test -s dist/index.html
           test -s dist/zh/index.html
           test -s dist/studio/junjie-scholar.jpg
-          test -s dist/audio/mix.wav
+          test -s dist/studio/contact-reel.avif
+          test -s dist/studio/icons/scholar.svg
+          test -s dist/studio/projects/MeMo.svg
+          test -s dist/studio/projects/wespeaker_u_cube.svg
+          test -s dist/studio/projects/wespeaker.svg
+          test -s dist/studio/projects/wesep.svg
+          test ! -e dist/audio/mix.wav
+          grep -q 'data-citation=' dist/index.html
+          grep -q 'data-repo=' dist/zh/index.html
+          test -s dist/demo_page/MeMo/index.html
           test -s dist/research/memo/index.html
           test -s dist/zh/research/u3-xi/index.html
           test -z "$(find dist -type l -print -quit)"

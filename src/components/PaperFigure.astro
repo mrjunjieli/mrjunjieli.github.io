@@ -1,0 +1,98 @@
+---
+import {paperDetails, figureCaptions} from '../lib/paperDetails';
+import {translate, type Language} from '../lib/profile';
+interface Props {id: string; lang: Language; compact?: boolean}
+const {id, lang, compact=false} = Astro.props;
+const t=translate(lang);
+const {figure,source}=paperDetails(id);
+const caption=t(figure.alt,figureCaptions[id] || figure.alt);
+const base='/studio/figures/'+id;
+const annotated=!('number' in figure);
+const image='method' in figure ? base+'.svg' : base+'.webp';
+const thumb='method' in figure ? image : base+'-small.webp';
+const [label,link,linkLabel]='number' in figure
+  ? [t(figure.number,figure.number.replace('Fig. ', '图 ')),source+'#page='+figure.page,t('Original PDF','论文原文')]
+  : 'demo' in figure
+    ? [t('Demo','演示')+' · '+figure.credit,figure.demo,t('View demo','查看演示')]
+    : [t('Method sketch','方法示意'),figure.method,t('Read paper','阅读论文')];
+---
+<a class:list={['paper-figure', {compact,annotated}]} href={image}
+  aria-label={t('Enlarge image','放大图片')+' · '+label+' · '+caption} lang={t('en','zh-CN')}
+  data-source={link} data-link-label={linkLabel} data-label={label} draggable="false">
+  <img src={thumb} alt={caption} width={figure.width} height={figure.height}
+    loading="lazy" decoding="async" fetchpriority="low" draggable="false"/>
+  {annotated && <span class="origin-tag">{label}</span>}
+  <span class="magnify" aria-hidden="true">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/>
+    </svg>
+  </span>
+</a>
+
+<style>
+  .paper-figure {
+    position:relative;
+    display:block;
+    width:100%;
+    height:clamp(152px,15.3vw,196px);
+    cursor:zoom-in;
+    border-radius:11px;
+    border:1px solid #e6e4dd;
+    overflow:hidden;
+    background:white;
+    align-self:center;
+  }
+  .paper-figure img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    padding:12px;
+    object-fit:contain;
+    transition:transform .3s;
+  }
+  .paper-figure.compact {
+    min-height:clamp(102px,9.5vw,138px);
+    height:auto;
+    flex:1;
+    border-radius:7px;
+  }
+  .paper-figure.compact img { padding:7px; }
+  .paper-figure:focus-visible { outline-offset:2px; }
+  .annotated img { height:calc(100% - 27px); padding:8px 8px 0; }
+  .origin-tag {
+    position:absolute;
+    bottom:6px;
+    left:11px;
+    font-size:12px;
+    font-weight:650;
+    line-height:1.4;
+    color:#615f56;
+  }
+  .magnify {
+    position:absolute;
+    right:5px;
+    bottom:5px;
+    width:27px;
+    height:27px;
+    display:grid;
+    place-items:center;
+    border-radius:7px;
+    color:#45443f;
+    background:rgb(250 249 245 / 93%);
+    transition:color .2s,background .2s;
+  }
+  .compact .magnify { width:22px; height:22px; right:2px; bottom:2px; }
+  .compact .magnify svg { width:15px; }
+  .paper-figure:is(:focus-visible,:hover) .magnify { color:var(--paper); background:var(--ink); }
+  @media (hover:hover) {
+    .paper-figure:hover img { transform:scale(1.026); }
+  }
+  @media (max-width:700px) {
+    .paper-figure:not(.compact) { height:clamp(135px,41vw,200px); }
+    .paper-figure.compact { min-height:119px; }
+  }
+  @media (max-width:360px), (max-height:785px) {
+    .paper-figure.compact { min-height:99px; }
+  }
+</style>

@@ -4,6 +4,8 @@ import {studyList, detailURL, formatValue, type StudyId} from '../lib/studies';
 import {bibtex} from '../lib/publications';
 import Icon from './Icon.astro';
 import CitationDialog from './CitationDialog.astro';
+import PaperCitations from './PaperCitations.astro';
+import StarCount from './StarCount.astro';
 import '../styles/portfolio.css';
 import '../styles/study.css';
 
@@ -88,7 +90,7 @@ const num = (i:number) => String(i + 1).padStart(2, '0');
           <div class="study-actions">
             <a class="solid-btn" href={paper.url}>{t('Read paper','论文原文')}<Icon name="up-right" size={17}/></a>
             {(paper.arxiv || paper.pdf) && <a class="text-link" href={paper.pdf || 'https://arxiv.org/pdf/'+paper.arxiv}><Icon name="file" size={17}/> PDF</a>}
-            {paper.code && <a class="text-link" href={paper.code}><Icon name="github" size={18}/>{t('Code','代码')}</a>}
+            {paper.code && <a class="text-link" href={paper.code}><Icon name="github" size={18}/>{t('Code','代码')}<StarCount repo={paper.code} {lang}/></a>}
             {paper.demo && <a class="text-link" href={paper.demo}><Icon name="headphones" size={18}/>{t('Demo','试听')}</a>}
           </div>
         </div>
@@ -154,6 +156,7 @@ const num = (i:number) => String(i + 1).padStart(2, '0');
           )}</p>
           {paper.equalContributors && <p lang={t('en','zh-CN')}>{t('* Equal contribution','* 共同第一作者')}</p>}
           <p class="publication-line">{[paper.book, paper.year, paper.volume && 'Vol. '+paper.volume, paper.pages && 'pp. '+paper.pages].filter(Boolean).join(' · ')}</p>
+          <div class="study-count"><PaperCitations id={paper.id} {lang}/></div>
           <a class="text-link" lang={t('en','zh-CN')} href={home+'#paper-'+id}>{t('View in publications','在论文库中查看')} <Icon name="right" size={16}/></a>
         </div>
       </section>

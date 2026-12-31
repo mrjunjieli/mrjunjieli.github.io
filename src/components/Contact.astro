@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import {profile, translate, type Language} from '../lib/profile';
+import {tapePaths} from '../lib/reel';
+import '../styles/contact.css';
+
+interface Props {lang: Language}
+const {lang} = Astro.props;
+const t = translate(lang);
+const links = [
+  ['Google Scholar', profile.scholar, 'scholar'],
+  ['GitHub', profile.github, 'github'],
+  ['LinkedIn', profile.linkedin, 'linkedin'],
+  [t('Xiaohongshu','小红书'), profile.rednote, 'rednote'],
+] as const;
+const emails = [
+  {service: 'Gmail', address: profile.email},
+  {service: 'Outlook', address: profile.polyuEmail},
+];
+const traces = tapePaths(0, 0);
+---
+<footer id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-stage">
+      <div class="contact-copy">
+        <h2 id="contact-title">{t('Let’s talk','聊聊吧')}<span class="accent">.</span></h2>
+        <p>
+          <span class="mail-feedback" role="status"></span>
+          <span class="mail-invite">{t('Want to discuss a paper or work together?', '想聊论文、代码或研究合作？欢迎来信。')}</span>
+        </p>
+        <div class="mail-list">
+          {emails.map(({service,address}) => (
+            <div class="mail-actions">
+              <a class="email-address" href={`mailto:${address}`}>
+                <img class="mail-icon" width="26" height="26" src={`/studio/icons/${service.toLowerCase()}.svg`} alt={service}/>
+                <span class="mail-text">{address}</span>
+                <Icon name="up-right" size={18}/>
+              </a>
+              <button type="button" class="copy-email" data-copied={t(`${service} address copied`, `已复制 ${service} 邮箱地址`)} hidden
+                aria-label={t(`Copy ${address}`, `复制邮箱 ${address}`)}
+                title={t('Copy email address', '复制邮箱地址')}>
+                <Icon name="copy" size={19}/><Icon name="check" size={19}/>
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="reel-scene">
+        <svg class="contact-reel" aria-hidden="true" viewBox="0 0 7100 2840" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="tape-fade" gradientUnits="userSpaceOnUse" x1="5350" x2="6180">
+              <stop stop-color="white"/>
+              <stop offset="1" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="tape-ink">
+              <rect width="7100" height="2840" fill="url(#tape-fade)" />
+            </mask>
+            <clipPath id="platter">
+              <path clip-rule="evenodd" d="M-987 0a987 987 0 1 0 1974 0a987 987 0 1 0-1974 0 M-384 0a384 384 0 1 0 768 0a384 384 0 1 0-768 0"/>
+            </clipPath>
+          </defs>
+          <image id="master-reel" width="7100" height="2840" href="/studio/contact-reel.avif"/>
+          <g class="tape-print" mask="url(#tape-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <path d={traces[0]} stroke="#fff2ce" opacity=".96" />
+            <path d={traces[1]} stroke="#073e45" opacity=".84" />
+          </g>
+          <!-- Rotate the flange in its own plane. The centre label stays upright. -->
+          <g transform="translate(5825.825 1200.374) matrix(.87462 0 .17374 .93358 0 0)">
+            <g clip-path="url(#platter)">
+              <g class="reel-rotor">
+                <use href="#master-reel" transform="matrix(1.143354 0 -.212779 1.071145 0 0) translate(-5825.825 -1200.374)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="contact-base">
+      <span class="contact-credit"><img width="29" height="29" src="/voice.svg" alt=""/> © {new Date().getFullYear()} Junjie Li</span>
+      <nav class="footer-links" aria-label={t('Academic and social profiles','学术与社交主页')}>
+        {links.map(([label,url,icon]) => <a href={url} aria-label={label}>
+          {icon==='github' || icon==='linkedin' ? <Icon name={icon} size={21}/> :
+            <img class={`brand-${icon}`} src={`/studio/icons/${icon}.svg`} width="22" height="22" alt=""/>}
+          <span>{label}</span>
+          <Icon name="up-right" size={14}/>
+        </a>)}
+      </nav>
+      <a class="to-top" href="#home">{t('Back to top','回到顶部')} <Icon name="up" size={18}/></a>
+    </div>
+  </div>
+</footer>
+<script>
+  import '../scripts/contact';
+</script>

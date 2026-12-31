@@ -1,4 +1,5 @@
 *.json
+!/snapshot.json
 .DS_Store
 /push.sh
 

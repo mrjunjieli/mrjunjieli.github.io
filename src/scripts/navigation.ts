@@ -2,8 +2,11 @@ const menu = document.querySelector<HTMLButtonElement>('.menu-btn')!;
 const masthead = document.querySelector<HTMLElement>('.masthead')!;
 const language = document.querySelector<HTMLAnchorElement>('.language')!;
 const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('#site-nav a')];
-const sections = navLinks.map(link => document.querySelector<HTMLElement>(link.hash)!);
+const sections = [...navLinks, document.querySelector<HTMLAnchorElement>('.contact-btn')!]
+  .map(link => document.querySelector<HTMLElement>(link.hash)!);
 const research = document.querySelector<HTMLElement>('.badge-rack')!;
+const projects = document.querySelector<HTMLElement>('#open-source')!;
+const publications = document.querySelector<HTMLElement>('#publications')!;
 
 function toggleMenu(open: boolean) {
   menu.setAttribute('aria-expanded', String(open));
@@ -35,7 +38,9 @@ function syncNav() {
   const section = sections.filter(s => s.getBoundingClientRect().top <= position).at(-1) ?? sections[0];
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const id = atEnd ? 'contact' : section.id;
-  const bookmark = id === 'research' ? research.dataset.study || id : id;
+  const researchBookmark = projects.getBoundingClientRect().top <= position ? projects.id : research.dataset.study || 'research';
+  const bookmark = id === 'research' ? researchBookmark :
+    id === 'publications' ? publications.dataset.bookmark || id : id;
   const hash = id === 'home' ? '' : '#'+bookmark;
   if (language.hash !== hash) language.hash = hash;
   if (id === previous) return;
@@ -46,6 +51,9 @@ function syncNav() {
   }
 }
 research.addEventListener('studychange',syncNav);
+publications.addEventListener('topicchange',syncNav);
+language.addEventListener('click',syncNav);
+window.addEventListener('pageshow',syncNav);
 window.addEventListener('scroll', syncNav, {passive:true});
 window.addEventListener('resize', syncNav);
 syncNav();

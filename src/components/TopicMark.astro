@@ -1,0 +1,30 @@
+---
+interface Props {topic:string}
+const {topic} = Astro.props;
+---
+<svg class="topic-mark" viewBox="0 0 66 34" width="66" height="34" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  {topic==='all' && <g stroke="currentColor">
+    <path d="M18 7h22v22H18z" fill="var(--paper)"/><path d="M24 3h21v21m5-15v19h-5"/>
+    <path d="M23 13h12M23 18h12m-12 5h7" stroke="#cc490b"/>
+  </g>}
+  {topic==='recognition' && <>
+    <g stroke="#007977"><circle cx="18" cy="11" r="6"/><path d="M7 28a11 11 0 0 1 22 0"/></g>
+    <g stroke="#e24e16" stroke-width="3.3">{[4,12,22,8,16,4].map((h,i)=><path d={`M${35+5*i} ${17-h/2}v${h}`}/>)}</g>
+  </>}
+  {topic==='extraction' && <>
+    <path d="M3 20C13-4 19 32 30 20S41 8 62 8" stroke="#ec5215" stroke-width="3"/>
+    <path d="M3 13C15 36 17 1 30 14S46 26 62 26" stroke="#007977" stroke-width="3"/>
+  </>}
+  {topic==='enhancement' && <>
+    <path d="m3 19 4-9 3 17 3-23 3 24 3-19 3 14 4-5 4-1" stroke="#817970"/>
+    <path d="M3 17h26c6 0 6-12 11-12s5 23 11 23 4-11 12-11" stroke="#e24e16" stroke-width="2.6"/>
+  </>}
+  {topic==='security' && <>
+    <g stroke="#007977"><rect x="19" y="13" width="28" height="17" rx="5"/><path d="M25 13V9a8 7 0 0 1 16 0v4"/></g>
+    <path d="M26 21v1m4-5v9m4-6v3m4-4v5m3-3v1" stroke="#e24e16"/>
+  </>}
+  {topic==='other' && <>
+    <path d="M4 18h5l4-11 5 21 5-18 4 8h5" stroke="#007977" stroke-width="2.7"/>
+    <path d="M47 28 36 17c-7-9 5-16 11-8 7-8 18-1 11 8Z" stroke="#d54020" fill="#ffb690"/>
+  </>}
+</svg>

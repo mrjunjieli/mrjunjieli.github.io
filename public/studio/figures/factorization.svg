@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+  <title id="title">Method sketch — Uncertainty factorization</title>
+  <desc id="desc">Two paths estimate the frame-level mean and variance separately, using state space duality and a mixture of experts.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="12" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#414e54"/>
+    </marker>
+    <style>
+      text { font: 600 25px Arial, sans-serif; text-anchor: middle; fill: #222c32 }
+      .small { font: 22px Arial, sans-serif }
+      .flow { stroke: #414e54; stroke-width: 3.4; stroke-linejoin: round; fill: none; marker-end: url(#arrow) }
+      rect { fill: #f1f3f5; stroke: #acb7bb; stroke-width: 2 }
+      .a rect { fill: #e4f4ee; stroke: #5a998b }
+      .a text { fill: #13695d }
+      .b rect { fill: #ffede1; stroke: #d98b69 }
+      .b text { fill: #a4431d }
+    </style>
+  </defs>
+  <path fill="white" d="M0 0H640V260H0Z"/>
+  <g class="flow">
+    <path d="M182 130H234"/>
+    <path d="M410 130H440V66H466"/>
+    <path d="M440 130V194H466"/>
+  </g>
+  <g id="frames">
+    <rect x="16" y="71" width="166" height="118" rx="14"/>
+    <path d="M51 106v14m16-25v36m16-48v60m16-48v36m16-31v26m16-38v50m16-33v16" stroke="#46585e" fill="none" stroke-linecap="round" stroke-width="9"/>
+    <text x="99" y="173">Frames</text>
+  </g>
+  <g id="methods">
+    <rect x="236" y="71" width="174" height="118" rx="14"/>
+    <text x="323" y="122">SSD + MoE</text>
+    <text x="323" y="155" class="small">Dual path</text>
+  </g>
+  <g id="mean" class="a">
+    <rect x="468" y="16" width="156" height="100" rx="14"/>
+    <text x="546" y="60" style="font-size:38px">μ</text>
+    <text x="546" y="96">Mean</text>
+  </g>
+  <g id="variance" class="b">
+    <rect x="468" y="144" width="156" height="100" rx="14"/>
+    <text x="546" y="190" style="font-size:38px">σ²</text>
+    <text x="546" y="224">Variance</text>
+  </g>
+</svg>

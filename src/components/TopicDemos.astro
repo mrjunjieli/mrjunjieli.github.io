@@ -1,0 +1,116 @@
+---
+import {type Language, translate} from '../lib/profile';
+import Voices from './Voices.astro';
+import SpeakerAvatar from './SpeakerAvatar.astro';
+import SignalTrace from './SignalTrace.astro';
+import Icon from './Icon.astro';
+import '../styles/topics.css';
+
+interface Props {lang:Language}
+const {lang}=Astro.props;
+const t=translate(lang);
+const examples = [
+  {
+    id:'recognition',
+    title:t('Who left this message?', '这是谁的留言？'),
+    text:t('Compare the voice in the message with two friends’ voiceprints. Whose is closer?', '把留言中的声音特征和两位朋友的声纹作比较，看看更像谁。'),
+    action:t('Find the speaker','匹配说话人'), undo:t('Try another message','换一条留言'),
+    before:t('A voice message and two possible speakers, Lin and An.', '有一条语音留言，可能来自小林或小安。'),
+    after:t('The message matches Lin’s voice.', '这条留言更符合小林的声音特征。'),
+    alternate:t('The message matches An’s voice.', '这条留言更符合小安的声音特征。'),
+  },
+  {
+    id:'enhancement',
+    title:t('Can you hear me over the wind?', '风太大，能听清吗？'),
+    text:t('Turn down the wind and the rumble of traffic so the words come through.', '压低风声和车流声，保留说话声，让通话更清楚。'),
+    action:t('Reduce noise','减弱噪声'), undo:t('Bring back noise','还原噪声'),
+    before:t('Gray noise obscures the orange voice.', '灰色噪声盖住了橙色的人声。'),
+    after:t('The noise fades and the speech stands out.', '噪声减弱，人声变得清晰。'),
+  },
+  {
+    id:'security',
+    title:t('Share the words, hide the voice', '保留原话，换个嗓音'),
+    text:t('Change what makes a voice recognizable while keeping the words intact.', '分享录音时，保留说话内容，改变容易暴露身份的声音特征。'),
+    action:t('Disguise the voice','改变嗓音'), undo:t('Restore original','还原声音'),
+    before:t('A person says “See you at six” in their own voice.', '说话人用原声说「六点见」。'),
+    after:t('The words “See you at six” stay the same, but the voice sounds different.', '声音特征改变，内容仍是「六点见」。'),
+  },
+  {
+    id:'other',
+    title:t('Same words, different feelings', '同一句话，两种心情'),
+    text:t('In expressive speech synthesis, the same line can sound calm or excited.', '合成语音时，改变节奏和语调，让同一句话听起来平静或兴奋。'),
+    action:t('Add excitement','换成兴奋的语气'), undo:t('Make it calm','换成平静的语气'),
+    before:t('A calm “You’re here.”', '平静地说「你来了」。'),
+    after:t('An excited “You’re here!”', '兴奋地说「你来了！」'),
+  },
+];
+---
+<div id="topic-demos" hidden>
+  <div class="mix-choice" role="group" aria-label={t('Compare speech tasks','对比语音处理任务')} hidden>
+    <button type="button" data-task="extraction" aria-pressed="true">{t('Speech separation','语音分离')}</button>
+    <button type="button" data-task="enhancement" aria-pressed="false">{t('Speech enhancement','语音增强')}</button>
+  </div>
+  <div data-example="extraction" hidden>
+    <Voices {lang}/>
+  </div>
+  {examples.map(({id,title,text,action,undo,before,after,alternate})=>
+    <figure class="topic-scene" data-example={id} hidden>
+      <figcaption>
+        <h3>{title}{!title.endsWith('?') && !title.endsWith('？') && <span class="accent">.</span>}</h3>
+        <p>{text}</p>
+        <button type="button" class="demo-action" data-before={action} data-after={undo} aria-controls={`example-${id}`}>
+          <Icon name="right" size={19}/><span>{action}</span>
+        </button>
+      </figcaption>
+      <div class="example-art" aria-hidden="true">
+        {id==='recognition' && <>
+          <div class="match-source">
+            <strong>{t('Voice message','语音留言')}</strong>
+            <SignalTrace sample/><SignalTrace kind="b" sample/>
+          </div>
+          <svg class="branch" viewBox="0 0 140 108" preserveAspectRatio="none" fill="none">
+            <path d="M0 54C80 54 50 12 140 12M0 54C80 54 50 96 140 96" stroke="#b3b0a3" stroke-dasharray="4 5" stroke-width="2"/>
+            <path class="match-route" pathLength="1" d="M0 54C80 54 50 12 140 12" stroke="#008784" stroke-width="3"/>
+          </svg>
+          <div class="candidates">
+            <div class="candidate lin">
+              <SpeakerAvatar character="lin"/><span>{t('Lin','小林')}</span><SignalTrace/><Icon name="check" size={24}/>
+            </div>
+            <div class="candidate an">
+              <SpeakerAvatar character="an"/><span>{t('An','小安')}</span><SignalTrace kind="b"/><Icon name="check" size={24}/>
+            </div>
+          </div>
+        </>}
+        {id==='enhancement' && <>
+          <div class="noise-mix">
+            <SignalTrace kind="noise"/><SignalTrace kind="speech"/>
+          </div>
+          <div class="noise-key">
+            <span>{t('Voice','人声')}</span>
+            <span>{t('Background noise','环境噪声')}</span>
+          </div>
+        </>}
+        {(id==='security'||id==='other') && <>
+          <div class="speaker">
+            <div class="initial"><SpeakerAvatar character={id==='other'?'an':'lin'}/></div>
+            <div class="result"><SpeakerAvatar character={id==='other'?'an':'masked'} happy/></div>
+          </div>
+          <div class="utterance">
+            <div class="syllables">
+              {id==='security' ? <strong>{t('“See you at six.”','「六点见。」')}</strong> : <>
+                <strong class="initial">{t('“You’re here.”','「你来了。」')}</strong>
+                <strong class="result">{t('“You’re here!”','「你来了！」')}</strong>
+              </>}
+            </div>
+            <div class="timbre"><SignalTrace/><SignalTrace kind="b"/></div>
+          </div>
+          <div class="outcome">
+            <span class="initial">{id==='security'?t('Original','原声'):t('Calm','平静')}</span>
+            <span class="result">{id==='security'?t('Disguised','变声后'):t('Excited','兴奋')}</span>
+          </div>
+        </>}
+      </div>
+      <span class="demo-description" id={`example-${id}`} data-before={before} data-after={after} data-alternate={alternate} role="status">{before}</span>
+    </figure>
+  )}
+</div>

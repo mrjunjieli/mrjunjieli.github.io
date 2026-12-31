@@ -1,0 +1,93 @@
+{
+  "github": {
+    "TaoRuijie/SEANet": {
+      "asOf": "2026-12-31",
+      "stars": 36
+    },
+    "baixf-xyz/eyetracker": {
+      "asOf": "2026-12-31",
+      "stars": 0
+    },
+    "mrjunjieli/ActiveExtract": {
+      "asOf": "2026-12-31",
+      "stars": 11
+    },
+    "mrjunjieli/DAVSE": {
+      "asOf": "2026-12-31",
+      "stars": 3
+    },
+    "mrjunjieli/DMC_AEC": {
+      "asOf": "2026-12-31",
+      "stars": 7
+    },
+    "mrjunjieli/IB_ON_CNN": {
+      "asOf": "2026-12-31",
+      "stars": 5
+    },
+    "mrjunjieli/LRS3_for_AVSS": {
+      "asOf": "2026-12-31",
+      "stars": 8
+    },
+    "mrjunjieli/MeMo": {
+      "asOf": "2026-12-31",
+      "stars": 7
+    },
+    "mrjunjieli/MoMuSE": {
+      "asOf": "2026-12-31",
+      "stars": 6
+    },
+    "mrjunjieli/wespeaker_u_cube": {
+      "asOf": "2026-12-31",
+      "stars": 30
+    },
+    "wenet-e2e/wesep": {
+      "asOf": "2026-12-31",
+      "stars": 348
+    },
+    "wenet-e2e/wespeaker": {
+      "asOf": "2026-12-31",
+      "stars": 1501
+    }
+  },
+  "schema": 1,
+  "scholar": {
+    "asOf": "2026-12-31",
+    "citations": {
+      "0EnyYjriUFMC": 4,
+      "3fE2CSJIrl8C": 3,
+      "4TOpqqG69KYC": 14,
+      "5nxA0vEk-isC": 1,
+      "7PzlFSSx8tAC": 3,
+      "8k81kl-MbHgC": 8,
+      "9ZlFYXVOiuMC": 2,
+      "9yKSN-GCB0IC": 6,
+      "IjCSPb-OGe4C": 20,
+      "LkGwnXOMwfcC": 16,
+      "M3ejUd6NZC8C": 0,
+      "MXK_kJrjxJIC": 7,
+      "QIV2ME_5wuYC": 0,
+      "Se3iqnhoufwC": 17,
+      "ULOm3_A8WrAC": 4,
+      "UebtZRa9Y70C": 7,
+      "Wp0gIr-vW9MC": 1,
+      "YOwf2qJgpHMC": 1,
+      "YsMSGLbcyi4C": 20,
+      "ZeXyd9-uunAC": 1,
+      "_FxGoFyzp5QC": 41,
+      "_kc_bZDykSQC": 1,
+      "aqlVkmm33-oC": 0,
+      "dhFuZR0502QC": 0,
+      "eQOLeE2rZwMC": 1,
+      "hqOjcs7Dif8C": 36,
+      "kNdYIx-mwKoC": 3,
+      "mVmsd5A6BfQC": 0,
+      "qjMakFHDy7sC": 5,
+      "qxL8FJ1GzNcC": 2,
+      "u5HHmVD_uO8C": 26,
+      "ufrVoPGSRksC": 42,
+      "zYLM7Y9cAGgC": 15
+    },
+    "profile": "CInvjq8AAAAJ",
+    "total": 307
+  }
+}

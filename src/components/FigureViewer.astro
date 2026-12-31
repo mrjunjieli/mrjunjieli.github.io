@@ -1,0 +1,101 @@
+---
+import Icon from './Icon.astro';
+import {type Language,translate} from '../lib/profile';
+interface Props {lang:Language}
+const t=translate(Astro.props.lang);
+---
+<dialog id="figure-viewer" aria-labelledby="figure-caption">
+  <div class="viewer-header">
+    <span class="figure-number"></span>
+    <a class="figure-source"><span></span><Icon name="up-right" size={16}/></a>
+    <form method="dialog">
+      <button aria-label={t('Close figure','关闭图片')} autofocus><Icon name="close" size={22}/></button>
+    </form>
+  </div>
+  <div class="viewer-scroll" tabindex="0">
+    <button type="button" class="viewer-zoom" aria-pressed="false"
+      aria-label={t('Zoom figure','放大图片')}><img alt="" /></button>
+  </div>
+  <p id="figure-caption"></p>
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#figure-viewer')!;
+  const image = viewer.querySelector('img')!;
+  const caption = viewer.querySelector<HTMLElement>('#figure-caption')!;
+  const number = viewer.querySelector<HTMLElement>('.figure-number')!;
+  const source = viewer.querySelector<HTMLAnchorElement>('.figure-source')!;
+  const sourceLabel = source.querySelector('span')!;
+  const scroll = viewer.querySelector<HTMLElement>('.viewer-scroll')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('.viewer-zoom')!;
+
+  for (const figure of document.querySelectorAll<HTMLAnchorElement>('.paper-figure')) {
+    if (!viewer.showModal) break;
+    figure.setAttribute('aria-haspopup','dialog');
+    figure.addEventListener('click',e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const thumb = figure.querySelector('img')!;
+      image.src = figure.href;
+      image.alt = thumb.alt;
+      image.onerror = () => { image.onerror = null; image.src = thumb.src; };
+      caption.textContent = thumb.alt;
+      number.textContent = figure.dataset.label!;
+      source.href = figure.dataset.source!;
+      sourceLabel.textContent = figure.dataset.linkLabel!;
+      zoom.setAttribute('aria-pressed','false');
+      // WebKit otherwise restores pointer focus to the entire carousel on close.
+      figure.focus({preventScroll:true});
+      viewer.showModal();
+      scroll.scrollTo(0,0);
+    });
+  }
+  zoom.addEventListener('click', e => {
+    const rect = zoom.getBoundingClientRect();
+    const enlarge = zoom.getAttribute('aria-pressed') !== 'true';
+    zoom.setAttribute('aria-pressed', String(enlarge));
+    const x = e.detail ? (e.clientX - rect.left) / rect.width : .5;
+    const y = e.detail ? (e.clientY - rect.top) / rect.height : .5;
+    scroll.scrollLeft = x * scroll.scrollWidth - scroll.clientWidth / 2;
+    scroll.scrollTop = y * scroll.scrollHeight - scroll.clientHeight / 2;
+  });
+  viewer.addEventListener('click', e => {
+    if(e.target!==viewer) return;
+    const r=viewer.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+  });
+</script>
+<style>
+  :global(html:has(#figure-viewer[open])) { overflow:hidden; }
+  dialog {
+    margin:auto; width:min(1100px,94vw); max-width:96vw;
+    max-height:92svh; padding:0; border:none; border-radius:18px;
+    color:var(--ink); background:var(--paper);
+  }
+  dialog::backdrop { background:rgb(22 21 17 / 66%); backdrop-filter:blur(5px); }
+  .viewer-header, .figure-source, .viewer-header button { display:flex; align-items:center; gap:6px; }
+  .viewer-header { padding:7px 12px 7px 22px; gap:20px; }
+  .figure-number { margin-right:auto; font-weight:750; }
+  .figure-source { font-size:15px; font-weight:650; color:var(--rust); min-height:44px; }
+  .viewer-header button { height:44px; width:44px; justify-content:center; border-radius:50%; }
+  .viewer-header button:hover { background:#eae8e0; }
+  .viewer-scroll { overflow:auto; max-height:calc(90svh - 157px); background:#fff; }
+  .viewer-scroll:focus-visible { outline-offset:-3px; }
+  .viewer-zoom { display:block; width:100%; padding:18px; cursor:zoom-in; }
+  .viewer-zoom img { width:100%; max-height:calc(90svh - 194px); object-fit:contain; }
+  .viewer-zoom[aria-pressed=true] { cursor:zoom-out; width:max(1350px,160%); }
+  .viewer-zoom[aria-pressed=true] img { max-height:none; }
+  #figure-caption { color:#45443f; font-size:16px; line-height:1.5; padding:15px 22px; text-wrap:balance; }
+  @media(max-width:700px){
+    #figure-caption { padding:13px 17px; font-size:14px; }
+    .viewer-zoom { padding:9px; }
+    .viewer-zoom[aria-pressed=true] { width:max(830px,205%); }
+    .viewer-header { padding-inline:17px 8px; gap:9px; }
+    .figure-number { font-size:14px; line-height:1.25; }
+    .figure-source { font-size:14px; white-space:nowrap; }
+  }
+  @media(max-height:460px) {
+    .viewer-scroll { max-height:calc(90svh - 100px); }
+    .viewer-zoom img { max-height:calc(90svh - 140px); }
+    #figure-caption { padding-block:9px; font-size:13px; }
+  }
+</style>

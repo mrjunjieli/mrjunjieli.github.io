@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import {translate, type Language} from '../lib/profile';
-import {studyList, formatValue} from '../lib/studies';
+import {studyList} from '../lib/studies';
+import PaperFigure from './PaperFigure.astro';
 import '../styles/badges.css';
 
 interface Props {lang:Language}
@@ -23,9 +24,7 @@ const studies=studyList(lang);
   <div class="rack-frame">
     <div class="rail" aria-hidden="true"></div>
     <div class="rack-window" id="paper-badges" tabindex="-1">
-      {studies.map(({id,index,name,question,image,summary,paper,href,hue,benchmark})=>{
-        const [condition,before,after]=benchmark.comparisons[0];
-        return (
+      {studies.map(({id,index,name,question,image,summary,paper,hue})=>(
           <article class="badge-slot" id={'study-'+id} data-hue={hue} aria-label={name+' · '+paper.venue+' '+paper.year}>
             <div class="pendulum">
               <div class="lanyard" aria-hidden="true">
@@ -33,8 +32,8 @@ const studies=studyList(lang);
                 <i class="loop"></i><i class="clip"></i>
               </div>
               <div class="pass">
-                <a class="face pass-front" href={href} data-turn aria-controls={'summary-'+id}
-                   data-label={t('Flip for the findings','翻看摘要')+' · '+name} draggable="false">
+                <a class="face pass-front" href={paper.url} data-turn aria-controls={'summary-'+id}
+                   data-label={t('Flip for the summary and figure','翻看摘要和原图')+' · '+name} draggable="false">
                   <span class="insert">
                     <span class="pass-band">
                       <span>{paper.venue}</span>
@@ -54,29 +53,23 @@ const studies=studyList(lang);
                           )}
                         </span>
                         <span class="flip-hint"><Icon name="flip" size={19}/>{t('Flip card','翻看摘要')}</span>
-                        <span class="fallback-hint">{t('Read study','阅读解读')} <Icon name="right" size={16}/></span>
+                        <span class="fallback-hint">{t('Read paper','阅读论文')} <Icon name="up-right" size={16}/></span>
                       </span>
                     </span>
                   </span>
                 </a>
                 <div class="face pass-back" id={'summary-'+id} inert>
                   <div class="insert">
-                    <a href={href} class="read-study" aria-label={t('Explore the study','查看方法与实验')+' · '+name}
-                       aria-describedby={'note-'+id+' score-'+id} draggable="false">
-                      <span class="pass-band"><span>{paper.venue} · {paper.year}</span></span>
-                      <span class="face-body">
-                        <span class="pass-title">{name}</span>
-                        <span class="summary" id={'note-'+id}>{summary}</span>
-                        <span class="pass-result" id={'score-'+id}>
-                          <span class="result-label">{condition} · {benchmark.metric} {benchmark.metric==='EER'?'↓':'↑'}</span>
-                          <span class="result-change">
-                            <span><span class="sr-label">{benchmark.variants[0]} </span>{formatValue(before,benchmark)}</span><Icon name="right" size={18}/>
-                            <strong><span class="sr-label">{benchmark.variants[1]} </span>{formatValue(after,benchmark)}</strong>
-                          </span>
-                        </span>
-                        <span class="read-link">{t('Explore the study','查看方法与实验')} <Icon name="right" size={18}/></span>
-                      </span>
-                    </a>
+                    <span class="pass-band">{paper.venue} · {paper.year}</span>
+                    <div class="face-body">
+                      <span class="pass-title">{name}</span>
+                      <p class="summary" id={'note-'+id}>{summary}</p>
+                      <PaperFigure {lang} {id} compact />
+                      <a href={paper.url} class="read-study" aria-label={t('Read paper','阅读论文')+' · '+name}
+                         aria-describedby={'note-'+id} draggable="false">
+                        {t('Read paper','阅读论文')} <Icon name="up-right" size={18}/>
+                      </a>
+                    </div>
                     <button type="button" class="unflip" aria-label={t('Turn back to cover','翻回正面')+' · '+name}>
                       <Icon name="flip" size={20}/>{t('Flip back','翻回')}
                     </button>
@@ -85,8 +78,7 @@ const studies=studyList(lang);
               </div>
             </div>
           </article>
-        )
-      })}
+      ))}
     </div>
   </div>
   <div class="rack-tail">

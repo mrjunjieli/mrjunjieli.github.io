@@ -1,0 +1,38 @@
+---
+import {scholar} from '../../google_scholar_crawler/snapshot.json';
+import keys from '../data/scholar-ids.json';
+import {translate, type Language} from '../lib/profile';
+interface Props {id:string; lang:Language}
+const {id,lang} = Astro.props;
+const t = translate(lang);
+const ids = (keys as Record<string, string[]>)[id] ?? [];
+const counts: Record<string, number> = scholar.citations;
+---
+<span class="citations" data-profile={scholar.profile} lang={t('en','zh-CN')}>
+  {ids.length === 0 && <span class="unlisted">{t('Not on Scholar yet', 'Scholar 暂未收录')}</span>}
+  {ids.map((key,i) => {
+    const version = ids.length===1 ? '' : i===0 ? t('Journal · ','期刊') : t('Preprint · ','预印本');
+    const params = new URLSearchParams({
+      view_op:'view_citation',user:scholar.profile, citation_for_view:scholar.profile+':'+key, hl:t('en','zh-CN'),
+    });
+    return (
+      <a class="scholar-count" href={'https://scholar.google.com/citations?'+params}
+         data-citation={key} data-updated={scholar.asOf} title={'Google Scholar · '+scholar.asOf}>
+        <img width="16" height="16" src="/studio/icons/scholar.svg" alt="Google Scholar"/>
+        {version}{t('Cited by','被引')} <span data-number>{counts[key]?.toLocaleString('en-US') ?? '–'}</span>
+      </a>
+    );
+  })}
+</span>
+<script>
+  import '../scripts/metrics';
+</script>
+<style>
+  .citations,.scholar-count { display:inline-flex; align-items:center; }
+  .citations { gap:4px 10px; flex-wrap:wrap; }
+  .scholar-count { font-size:13.5px; line-height:1.3; min-height:33px; gap:4px; padding:0 3px; font-weight:610; white-space:nowrap; }
+  .scholar-count img { margin-right:1px; }
+  .scholar-count:hover,.scholar-count:focus-visible { color:var(--rust); text-decoration:underline; text-underline-offset:4px; }
+  .unlisted { font-size:13px; color:var(--muted); }
+  @media(max-width:700px) { .scholar-count { min-height:36px; } }
+</style>

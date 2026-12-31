@@ -348,7 +348,8 @@
   },
   {
     "id": "avse",
-    "topic": "extraction",
+    "topic": "enhancement",
+    "relatedTopics": ["extraction"],
     "title": "The ISCSLP 2026 Real-World Audio-Visual Speech Enhancement Challenge: A Benchmark with Natural Mixtures and Degraded Video",
     "authors": [
       "Kai Li",
@@ -442,7 +443,7 @@
   },
   {
     "id": "bav-mossformer2",
-    "topic": "extraction",
+    "topic": "enhancement",
     "title": "BAV-MossFormer2: Enhanced MossFormer2 for Binaural Audio-Visual Speech Enhancement",
     "authors": [
       "Wenze Ren",
@@ -587,6 +588,8 @@
     "book": "IEEE International Conference on Cybernetics and Intelligent Systems (CIS) and IEEE International Conference on Robotics, Automation and Mechatronics (RAM)",
     "type": "conference",
     "url": "https://doi.org/10.1109/CIS-RAM61939.2024.10672879",
+    "demo": "https://baixf-xyz.github.io/eyetracker/",
+    "code": "https://github.com/baixf-xyz/eyetracker",
     "pages": "380–385"
   },
   {
@@ -613,7 +616,7 @@
   },
   {
     "id": "l3das",
-    "topic": "extraction",
+    "topic": "enhancement",
     "title": "Stream Attention Based U-Net for L3DAS23 Challenge",
     "authors": [
       "Honglong Wang",
@@ -652,7 +655,7 @@
   },
   {
     "id": "dmc-aec",
-    "topic": "extraction",
+    "topic": "enhancement",
     "title": "Deep Multi-task Cascaded Acoustic Echo Cancellation and Noise Suppression",
     "authors": [
       "Junjie Li",

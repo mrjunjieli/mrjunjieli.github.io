@@ -1,0 +1,26 @@
+---
+interface Props {kind?: 'a'|'b'|'speech'|'noise'; sample?:boolean}
+const {kind='a',sample=false} = Astro.props;
+const {sin,cos,PI} = Math;
+function line(n:number) {
+  let d = '';
+  const count = kind==='noise' ? 262 : 145;
+  for (let i=0;i<=count;i++) {
+    const u=i/count;
+    const p=2*PI*u;
+    const x=Math.round(u*660);
+    const envelope = Math.sqrt(sin(p*.5));
+    const random=sin((i+36)*(n+91)*3.15)*cos(i*2.3+n);
+    const density = kind==='b'? 4:kind==='speech'?6:3;
+    const pitch = p*density + .73*sin(p*2+(kind==='b'?2:0)) - n*.17 + (sample ? .76*cos(3*p) : 0);
+    const size = 12+36*(.5+.5*cos(p*(density-1)+.6));
+    const amp = kind==='noise' ? 47*random : size * (sin(pitch)*.76+.23*sin(pitch*2.1)+n*.035);
+    const y = 60 + envelope*amp;
+    d += (i?' ':'M')+x+' '+Math.round(y);
+  }
+  return d;
+}
+---
+<svg class={`signal-trace trace-${kind}`} viewBox="0 0 660 120" fill="none" preserveAspectRatio="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  {Array.from({length:kind==='noise'?3:13},(_,i)=><path d={line(i-(kind==='noise'?1:6))} vector-effect="non-scaling-stroke"/>)}
+</svg>

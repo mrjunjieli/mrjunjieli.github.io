@@ -1,50 +1,97 @@
 ---
 import BadgeRack from './BadgeRack.astro';
-import {profile, translate, type Language} from '../lib/profile';
+import {translate, type Language} from '../lib/profile';
+import StarCount from './StarCount.astro';
+import {github} from '../../google_scholar_crawler/snapshot.json';
 import Icon from './Icon.astro';
+
 interface Props {lang: Language}
 const {lang} = Astro.props;
 const t = translate(lang);
 const projects = [
-  ['WeSep','https://github.com/wenet-e2e/wesep',t('Target speaker extraction toolkit','目标说话人提取工具包')],
-  ['WeSpeaker','https://github.com/wenet-e2e/wespeaker',t('Speaker recognition toolkit','说话人识别工具包')],
-  ['ActiveExtract',profile.github+'/ActiveExtract',t('Audio-visual speaker extraction','视听说话人提取')],
-];
+  ['mrjunjieli/wespeaker_u_cube', 'WeSpeaker U³-xi',
+    t('Compare two voices and estimate how much to trust the match.', '比较两段声音，估计「来自同一个人」这个判断有多可靠。')],
+  ['wenet-e2e/wespeaker', 'WeSpeaker',
+    t('Identify speakers and mark who spoke when in a meeting.', '在会议录音里认出不同的人，标出每个人在什么时候说了话。')],
+  ['wenet-e2e/wesep', 'WeSep',
+    t('Use a short voice sample to pick one person out of a crowd.', '给一小段声音作参考，从多人谈话里单独提取这个人的声音。')],
+  ['mrjunjieli/MeMo', 'MeMo',
+    t('Keep following a speaker even when the video briefly freezes.', '视频卡顿、看不清口型时，靠之前记住的声音继续辨认说话人。')],
+] as const;
+const asOf = projects.map(([repo])=>github[repo].asOf).sort()[0];
 ---
 <section id="research" aria-labelledby="research-title" class="section wrap">
   <BadgeRack lang={lang}/>
-  <div class="open-source" id="open-source">
-    <h3><Icon name="github" size={25}/>{t('Open source','开源项目')}</h3>
-    {projects.map(([name,url,label])=>
-      <a href={url}>
-        <strong>{name} <Icon name="up-right" size={16}/></strong>
-        <span>{label}</span>
-      </a>
-    )}
-  </div>
+  <section class="open-source" id="open-source" aria-labelledby="project-heading">
+    <header>
+      <h3 id="project-heading"><Icon name="github" size={28}/>{t('Open source','开源项目')}</h3>
+      <p>{t('GitHub stars as of ', 'GitHub 星标截至 ')}<time data-projects-date datetime={asOf}>{asOf}</time></p>
+    </header>
+    <ul>
+      {projects.map(([repo,name,description])=>{
+        const [owner,slug] = repo.split('/');
+        return (
+          <li>
+            <a href={`https://github.com/${repo}`}>
+              <img src={`/studio/projects/${slug}.svg`} width="88" height="88" alt="" loading="lazy"/>
+              <span class="project-copy">
+                <span class="project-name">
+                  <strong>{name} <Icon name="up-right" size={16}/></strong>
+                  <StarCount {repo} {lang}/>
+                </span>
+                <span class="project-summary">{description}</span>
+                <span class="project-owner">{owner==='wenet-e2e' ? t('WeNet contributor','WeNet 社区贡献者') : t('Research code','论文代码')}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
 </section>
 <style>
-  .open-source strong, .open-source h3 { display:inline-flex; align-items:center; gap:4px; font-weight:700; }
-  .open-source a:hover strong { color:var(--rust); }
-  .open-source {
-    display:grid;
-    grid-template-columns: .85fr 1fr 1fr 1fr;
-    gap:24px;
-    align-items:baseline;
-    border-top:1px solid var(--line); padding-top:42px;
-    margin-top:clamp(24px,2.4vw,40px);
+  .open-source { border-top:1px solid var(--line); margin-top:clamp(28px,3.8vw,60px); padding-top:clamp(32px,4vw,60px); }
+  .open-source header, h3, a, strong, .project-name { display:flex; align-items:center; }
+  header { justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  h3 { font-size:clamp(26px,2.45vw,36px); font-weight:765; letter-spacing:-.048em; gap:13px; }
+  h3:lang(zh) { letter-spacing:-.02em; }
+  header p, .project-owner { color:var(--muted); font-size:14px; }
+  .project-owner { font-size:13px; font-weight:545; }
+  ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,3.1vw,50px) 6%; margin:clamp(26px,2.75vw,42px) 0 0; padding:0; list-style:none; }
+  a { gap:clamp(14px,1.65vw,26px); }
+  img { width:clamp(74px,7.4vw,100px); flex:none; image-rendering:pixelated; }
+  .project-copy { display:grid; gap:6px; }
+  .project-name { gap:15px; flex-wrap:wrap; row-gap:3px; }
+  strong { font-size:clamp(20px,1.57vw,24px); gap:7px; line-height:1.25; font-weight:740; letter-spacing:-.035em; }
+  .project-name :global(.stars) { font-size:15px; gap:5px; font-weight:640; letter-spacing:-.01em; }
+  .project-summary { font-size:clamp(15px,1.15vw,17px); line-height:1.53; text-wrap:pretty; max-width:40ch; }
+  .project-summary:lang(zh) { max-width:24em; }
+  a:is(:hover,:focus-visible) strong { color:var(--rust); }
+  @media(prefers-reduced-motion:no-preference) {
+    img,strong :global(svg) { transition:transform .28s cubic-bezier(.22,1.4,.45,1); }
+    a:is(:hover,:focus-visible) img { transform:translateY(-4px) rotate(-4deg); }
+    a:is(:hover,:focus-visible) strong :global(svg) { transform:translate(2px,-2px); }
   }
-  .open-source h3 { font-size:24px; gap:12px; letter-spacing:-.045em; }
-  .open-source a { display:grid; gap:6px; }
-  .open-source strong { font-size:20px; letter-spacing:-.03em; gap:7px; }
-  .open-source span { font-size:15px; color:var(--muted); letter-spacing:-.01em; }
-  @media (max-width:1100px) {
-    .open-source { grid-template-columns:repeat(3,1fr); }
-    .open-source h3 { grid-column:1/-1; }
+  @media(max-width:900px) {
+    ul { column-gap:4%; }
+    .project-name { gap:9px; }
+    strong { font-size:18px; }
+    .project-name :global(.stars) { font-size:13px; }
+    img { width:64px; }
   }
-  @media (max-width:700px) {
-    .open-source { grid-template-columns:1fr; gap:22px; padding-top:30px; }
-    .open-source a { gap:3px; }
-
+  @media(max-width:755px) {
+    ul { grid-template-columns:1fr; gap:26px; }
+    img { width:clamp(62px,18vw,82px); }
+    .project-copy { gap:4px; }
+    .project-summary { max-width:unset; }
+    header p { font-size:12px; }
+    h3 { font-size:24px; gap:9px; }
+  }
+  @media(max-width:380px) {
+    .open-source header { align-items:start; flex-direction:column; gap:5px; }
+    .project-name { gap:5px; }
+    a { gap:10px; }
+    strong { font-size:16px; gap:3px; }
+    .project-summary { font-size:14px; }
   }
 </style>

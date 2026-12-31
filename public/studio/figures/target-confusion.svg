@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+  <title id="title">Method sketch — Rectifying target confusion</title>
+  <desc id="desc">The two branches model target and interfering speech. Target Confusion Rectification (TCR) corrects a wrong speaker selection.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="12" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#414e54"/>
+    </marker>
+    <style>
+      text { font: 600 25px Arial, sans-serif; text-anchor: middle; fill: #222c32 }
+      .small { font: 22px Arial, sans-serif }
+      .flow { stroke: #414e54; stroke-width: 3.4; stroke-linejoin: round; fill: none; marker-end: url(#arrow) }
+      rect { fill: #f1f3f5; stroke: #acb7bb; stroke-width: 2 }
+      .a rect { fill: #e4f4ee; stroke: #5a998b }
+      .a text { fill: #13695d }
+      .b rect { fill: #ffede1; stroke: #d98b69 }
+      .b text { fill: #a4431d }
+    </style>
+  </defs>
+  <path fill="white" d="M0 0H640V260H0Z"/>
+  <g class="flow">
+    <path d="M134 130H159V66H183"/>
+    <path d="M159 130V194H183"/>
+    <path d="M375 66H399V194H375" style="marker-end:none"/>
+    <path d="M399 130H423"/>
+    <path d="M505 130H548"/>
+  </g>
+  <circle cx="399" cy="130" r="5.5" fill="#414e54"/>
+  <g id="mixture">
+    <rect x="14" y="71" width="120" height="118" rx="14"/>
+    <path d="M34 105v16m32-33v50m32-36v22" stroke="#13695d" stroke-width="9" stroke-linecap="round"/>
+    <path d="M50 96v34m32-32v30m32-28v26" stroke="#bc562a" stroke-width="9" stroke-linecap="round"/>
+    <text x="74" y="172">Mix</text>
+  </g>
+  <g id="target" class="a">
+    <rect x="185" y="16" width="190" height="100" rx="14"/>
+    <path d="M245 41v15m18-24v33m17-40v47m17-34v21m18-17v13" stroke="#13695d" stroke-width="8" stroke-linecap="round"/>
+    <text x="280" y="101">Target</text>
+  </g>
+  <g id="interference" class="b">
+    <rect x="185" y="144" width="190" height="100" rx="14"/>
+    <path d="M245 167v21m18-31v41m17-28v15m17-23v31m18-38v45" stroke="#bc562a" stroke-width="8" stroke-linecap="round"/>
+    <text x="280" y="229">Interference</text>
+  </g>
+  <g id="rectification">
+    <rect x="425" y="88" width="80" height="84" rx="14"/>
+    <text x="465" y="139">TCR</text>
+  </g>
+  <g id="target-speech" class="a">
+    <path d="M554 103v15m17-24v33m17-40v47m17-34v21m17-17v13" stroke="#13695d" stroke-width="8" stroke-linecap="round"/>
+    <text x="588" y="168" style="font-size:23px">Target</text>
+  </g>
+</svg>

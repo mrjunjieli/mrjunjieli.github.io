@@ -1,0 +1,20 @@
+---
+import {github} from '../../google_scholar_crawler/snapshot.json';
+import {translate, type Language} from '../lib/profile';
+interface Props {repo: string; lang: Language}
+const {repo,lang} = Astro.props;
+const t = translate(lang);
+const name = repo.replace('https://github.com/','').replace(/\/$/,'');
+const entry = (github as Record<string, {stars:number; asOf:string}>)[name];
+const count = entry?.stars.toLocaleString('en-US') ?? '–';
+const label = t(`${count} GitHub stars`,`${count} 个 GitHub 星标`);
+---
+<span class="stars" data-repo={name} data-updated={entry?.asOf} role="img" aria-label={label} title={entry ? label+' · '+entry.asOf : undefined}>
+  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="m10 1.45 2.8 5.62 6.18.9-4.49 4.38 1.07 6.19L10 15.62l-5.56 2.92 1.07-6.19L1.02 7.97l6.18-.9Z" fill="#ffbf42" stroke="#664311" stroke-linejoin="round" stroke-width="1.45"/>
+  </svg><span data-number>{count}</span>
+</span>
+<style>
+  .stars { display:inline-flex; align-items:center; gap:.26em; font-weight:640; letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .stars svg { width:1.05em; height:1.05em; }
+</style>

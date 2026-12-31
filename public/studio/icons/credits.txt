@@ -1,0 +1,12 @@
+Contact icons
+
+Gmail — gilbarbara/logos, CC0 collection
+https://github.com/gilbarbara/logos/blob/main/logos/google-gmail.svg
+
+Outlook — Microsoft Office Outlook (2018–2024), via Wikimedia Commons (PD-textlogo)
+https://commons.wikimedia.org/wiki/File:Microsoft_Office_Outlook_(2018%E2%80%932024).svg
+
+Google Scholar and Xiaohongshu — Simple Icons, CC0 collection
+https://github.com/simple-icons/simple-icons/blob/develop/icons/googlescholar.svg
+https://github.com/simple-icons/simple-icons/blob/develop/icons/xiaohongshu.svg
+The site applies the brand colors. Brand names and logos belong to their respective owners.

@@ -60,6 +60,7 @@
 .study-reference h3 a:hover,.browse-studies a:hover strong { color:var(--study-accent); }
 .study-reference p { margin-top:10px; }
 .study-reference strong { color:var(--ink); }
+.study-count { margin-top:9px; }
 .study-reference .publication-line { font-size:16px; font-style:italic; }
 .browse-studies { display:flex; justify-content:space-between; gap:15px; padding-block:45px 68px; }
 .browse-studies span { display:inline-flex; align-items:center; gap:9px; color:var(--muted); font-size:16px; }
