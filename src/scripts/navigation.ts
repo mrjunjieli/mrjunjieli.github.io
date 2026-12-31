@@ -7,6 +7,7 @@ const sections = [...navLinks, document.querySelector<HTMLAnchorElement>('.conta
 const research = document.querySelector<HTMLElement>('.badge-rack')!;
 const projects = document.querySelector<HTMLElement>('#open-source')!;
 const publications = document.querySelector<HTMLElement>('#publications')!;
+const aboutPanels = [...document.querySelectorAll<HTMLDetailsElement>('#about details[id]')];
 
 function toggleMenu(open: boolean) {
   menu.setAttribute('aria-expanded', String(open));
@@ -39,8 +40,16 @@ function syncNav() {
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const id = atEnd ? 'contact' : section.id;
   const researchBookmark = projects.getBoundingClientRect().top <= position ? projects.id : research.dataset.study || 'research';
-  const bookmark = id === 'research' ? researchBookmark :
+  let bookmark = id === 'research' ? researchBookmark :
     id === 'publications' ? publications.dataset.bookmark || id : id;
+  if (id === 'about') {
+    const panel = aboutPanels.find(item => {
+      if (!item.open) return false;
+      const bounds = item.getBoundingClientRect();
+      return bounds.top < innerHeight * .7 && bounds.bottom > position;
+    });
+    if (panel) bookmark = panel.id;
+  }
   const hash = id === 'home' ? '' : '#'+bookmark;
   if (language.hash !== hash) language.hash = hash;
   if (id === previous) return;
@@ -52,6 +61,7 @@ function syncNav() {
 }
 research.addEventListener('studychange',syncNav);
 publications.addEventListener('topicchange',syncNav);
+aboutPanels.forEach(item => item.addEventListener('toggle',syncNav));
 language.addEventListener('click',syncNav);
 window.addEventListener('pageshow',syncNav);
 window.addEventListener('scroll', syncNav, {passive:true});
