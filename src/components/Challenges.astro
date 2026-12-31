@@ -1,0 +1,64 @@
+---
+import {translate, type Language} from '../lib/profile';
+import papers from '../data/papers.json';
+import Icon from './Icon.astro';
+interface Props {lang: Language}
+const {lang}=Astro.props;
+const t=translate(lang);
+const events = [
+  {year:2026, name:'ISCSLP · Real-World AVSE', task:t('Audio-visual speech enhancement in real environments','真实场景视听语音增强'), role:t('Co-organizer & session co-chair','联合组织者、专场共同主席'), paper:'avse', site:'https://real-world-avse.github.io/'},
+  {year:2027, name:'ICASSP · RTC-SDD', task:t('Speech deepfake detection in real-time communication','实时通信中的伪造语音检测'), role:t('3rd of 68 teams · BUT × PolyU','第三名（共 68 队）· BUT × PolyU'), medal:3, site:'https://www.junxue.tech/rtc-sdd-challenge/'},
+  {year:2026, name:'MER · MER-Prefer', task:t('Comparing emotion descriptions for the same video','判断哪段描述更符合视频中的情绪'), role:t('6th place · MER-Prefer track','MER-Prefer 赛道第六名'), paper:'preference'},
+  {year:2025, name:'AVSEC-4', task:t('Binaural audio-visual speech enhancement','双耳视听语音增强'), role:t('2nd place','第二名'), medal:2, paper:'bav-mossformer2'},
+  {year:2024, name:'NIST SRE24', task:t('Speaker recognition evaluation','说话人识别评测'), role:t('I4U team · Audio-only track','I4U 团队 · 纯音频赛道'), paper:'i4u'},
+  {year:2023, name:'L3DAS23', task:t('3D speech enhancement','三维语音增强'), role:t('3rd place','第三名'), medal:3, paper:'l3das'},
+].map(event=>{
+  const paper=papers.find(p=>p.id===event.paper);
+  if(event.paper && !paper) throw new Error('Unknown challenge paper: '+event.paper);
+  return {...event,paper};
+});
+---
+<details id="challenges">
+  <summary>{t('Challenges & competitions','国际挑战赛')}<Icon name="plus" size={20}/></summary>
+  {[t('Organizing','赛事组织'),t('Competing','参赛经历')].map((label,i)=>(
+    <section>
+      <h3>{label}</h3>
+      <ul>
+        {(i ? events.slice(1) : events.slice(0,1)).map(({year,name,role,task,medal,paper,site})=>(
+          <li>
+            <time>{year}</time>
+            <div>
+              <strong>{name}</strong>
+              <p>{task}</p>
+              <b>{medal && <svg width="18" height="21" viewBox="0 0 20 24" aria-hidden="true">
+                <path fill="#df5420" d="M1 1h6l6 11H7z"/><path fill="#008784" d="M19 1h-6L7 12h6z"/>
+                <circle cx="10" cy="15" r="8" fill={medal===2?'#dce1e4':'#f0bc89'} stroke={medal===2?'#828d99':'#a96132'}/>
+                <text x="10" y="19" font-size="11" text-anchor="middle" fill="#34281c">{medal}</text>
+              </svg>}{role}</b>
+              {paper && <a href={paper.url}>{paper.title} <Icon name="up-right" size={14}/></a>}
+              {site && <a href={site}>{paper?t('Challenge website','赛事官网'):t('Official standings','官方排名')} <Icon name="up-right" size={14}/></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</details>
+<style>
+  details{border-top:1px solid var(--line)}
+  summary{display:flex;justify-content:space-between;align-items:center;list-style:none;font-size:clamp(19px,1.5vw,23px);padding:18px 0;font-weight:660;letter-spacing:-.04em}
+  summary::-webkit-details-marker{display:none}
+  summary:hover,a:hover,h3{color:var(--rust)}
+  summary :global(svg){transition:transform .16s}
+  details[open] summary :global(svg){transform:rotate(45deg)}
+  h3{font-size:14px;letter-spacing:.05em;margin:8px 0 0}
+  ul{list-style:none;padding:0 0 12px}
+  li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;padding:15px 0;line-height:1.45}
+  li+li{border-top:1px dashed var(--line)}
+  time,p,a{font-size:14px;color:var(--muted)}
+  strong{font-size:18px}
+  b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:620;margin:6px 0}
+  a{display:block;width:fit-content;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ef996e}
+  a :global(svg){display:inline-block;vertical-align:middle;color:var(--rust)}
+  @media(max-width:550px){li{grid-template-columns:46px minmax(0,1fr)}strong{font-size:16px}}
+</style>

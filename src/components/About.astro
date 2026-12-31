@@ -1,5 +1,6 @@
 ---
 import {profile, translate, type Language} from '../lib/profile';
+import Challenges from './Challenges.astro';
 import Icon from './Icon.astro';
 interface Props {lang: Language}
 const {lang} = Astro.props;
@@ -34,8 +35,6 @@ const sections = [
   {
     id:'honors',heading:t('Honors & awards','荣誉与奖励'),
     entries:[
-      ['2025',t('Second place, AVSEC-4 Challenge','AVSEC-4 挑战赛第二名'),'https://www.isca-archive.org/avsec_2025/ren25_avsec.html'],
-      ['2023',t('Third place, L3DAS23 Challenge','L3DAS23 挑战赛第三名'),'https://doi.org/10.1109/ICASSP49357.2023.10095854'],
       ['2021 – 22',t('Kiyoshi Honda Speech Science Scholarship','本多清志言语科学奖学金')],
       ['2020',t('Outstanding Graduate Award, Tiangong University','天津工业大学优秀毕业生')],
       ['2018 – 19',t('Merit Student and third-class President’s Scholarship','三好学生、校长三等奖学金')],
@@ -67,7 +66,6 @@ const sections = [
     entries:[
       [t('From Aug 2026','2026.08 起'),t('Teaching assistant, EIE558 Speech Processing and Recognition, PolyU','香港理工大学 EIE558《语音处理与识别》助教'),'https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/subject-syllabi/eee-subject-syllabi/2026-09-msc/eie558_sdf_2026.pdf?hash=090B5C69100AA2F1248BDFD8FB76C955&rev=e9f217dbb8974f23a85b1e21d37ed0a7'],
       ['2026',t('Teaching assistant, EE3007 Computer System Principles, PolyU','香港理工大学 EE3007《计算机系统原理》助教'),'https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/subject-syllabi/eee-subject-syllabi/2026-09-ug/ee3007_20261.pdf?hash=106DE050301BCEB79E5E576FEEE9927F&rev=367bdcc1bd30447e8a6f58d60fd794fc'],
-      ['2026',t('Co-organizer and session co-chair, ISCSLP Real-World Audio-Visual Speech Enhancement Challenge','ISCSLP 真实场景视听语音增强挑战赛联合组织者、专场主席之一'),'https://real-world-avse.github.io/'],
       ['2025.12 – 2026.05',t('Teaching assistant, EIE3312 Linear Systems, PolyU','香港理工大学 EIE3312《线性系统》助教')],
       ['2025.03 – 2025.06',t('Student committee, PolyU Research Student Conference','香港理工大学研究生会议学生委员会成员')],
       ['2024.09 – 2024.12',t('Teaching assistant, EIE3312 Linear Systems, PolyU','香港理工大学 EIE3312《线性系统》助教')],
@@ -101,6 +99,8 @@ const sections = [
       </>}
     </div>
     {sections.map(({id,heading,entries}) => (
+      <>
+      {id === 'honors' && <Challenges lang={lang}/> }
       <details id={id}>
         <summary>{heading}<Icon name="plus" size={20}/></summary>
         <ul>{entries.map(([date,desc,link,action]) => (
@@ -112,6 +112,7 @@ const sections = [
           </li>
         ))}</ul>
       </details>
+      </>
     ))}
   </div>
 </section>
