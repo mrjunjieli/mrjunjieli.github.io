@@ -13,6 +13,10 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 HERE = Path(__file__).resolve().parent
 REPO = r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+"
 INDICES = ("citedby", "citedby5y", "hindex", "hindex5y", "i10index", "i10index5y")
+PUBLIC_PROFILE_HEADERS = {
+    "User-Agent": "JunjieLiProfile/1.0 (+https://mrjunjieli.github.io/)",
+    "Accept": "text/html",
+}
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -150,7 +154,7 @@ class ScholarPage(HTMLParser):
 def scholar(profile, now):
     query = urlencode({"user": profile, "hl": "en", "pagesize": 100})
     page = ScholarPage(profile)
-    page.feed(fetch(f"https://scholar.google.com/citations?{query}"))
+    page.feed(fetch(f"https://scholar.google.com/citations?{query}", PUBLIC_PROFILE_HEADERS))
     page.close()
     return page.result(now)
 
@@ -224,6 +228,33 @@ def warn(source, exc):
     print(f"::warning::{source} failed ({reason}). Keeping previous counts and dates where available.")
 
 
+def save_scholar(output, legacy):
+    previous = read_previous(output / "gs_data.json")
+    if previous.get("scholar_id") == legacy["scholar_id"]:
+        fields = ("container_type", "filled", "source", "url_picture", "affiliation",
+                  "organization", "interests", "email_domain", "homepage")
+        legacy.update({key: previous[key] for key in fields if key in previous})
+    save(output / "gs_data.json", legacy)
+    save(output / "gs_data_shieldsio.json",
+         {"schemaVersion": 1, "label": "citations", "message": str(legacy["citedby"])})
+
+
+def report(data, scholar_ok, updated, count):
+    info = data["scholar"]
+    status = "Updated" if scholar_ok else "Kept last verified counts"
+    totals = f"{info['total']} citations · {len(info['citations'])} records"
+    print(f"GitHub updated {updated}/{count}. Scholar {status.lower()} ({info['asOf']}, {totals}).")
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as log:
+            log.write(f"### Research metrics\n\n- GitHub updated {updated}/{count} repositories.\n"
+                      f"- Google Scholar · {status} · {info['asOf']} · {totals}.\n")
+            if not scholar_ok:
+                log.write("- The next scheduled run will check again. "
+                          "For an earlier [local update](https://github.com/mrjunjieli/mrjunjieli.github.io/"
+                          "blob/main/google_scholar_crawler/README.md#local-update), "
+                          "run `python3 -B google_scholar_crawler/sync_scholar.py --publish`.\n")
+
+
 def refresh(output):
     now = datetime.now(timezone.utc)
     today = now.date().isoformat()
@@ -240,20 +271,13 @@ def refresh(output):
             updated += 1
         except Exception as exc:
             warn(f"GitHub {repo}", exc)
+    report(data, bool(legacy), updated, len(repos))
     if not legacy and not updated:
         raise SystemExit("All sources failed. Existing files unchanged.")
     output.mkdir(parents=True, exist_ok=True)
     if legacy:
-        previous = read_previous(output / "gs_data.json")
-        if previous.get("scholar_id") == legacy["scholar_id"]:
-            fields = ("container_type", "filled", "source", "url_picture", "affiliation",
-                      "organization", "interests", "email_domain", "homepage")
-            legacy.update({key: previous[key] for key in fields if key in previous})
-        save(output / "gs_data.json", legacy)
-        save(output / "gs_data_shieldsio.json",
-             {"schemaVersion": 1, "label": "citations", "message": str(legacy["citedby"])})
+        save_scholar(output, legacy)
     save(output / "site-metrics.json", data)
-    print(f"GitHub updated {updated}/{len(repos)}. Scholar {'updated' if legacy else 'unchanged'}.")
 
 
 if __name__ == "__main__":

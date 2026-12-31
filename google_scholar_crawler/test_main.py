@@ -6,11 +6,13 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 if __package__:
-    from . import main
+    from . import main, sync_scholar
 else:
     import main
+    import sync_scholar
 
 URL = "https://scholar.google.com/citations?user=author&hl=en&pagesize=100"
 HTML = (
@@ -53,7 +55,9 @@ class RefreshTests(unittest.TestCase):
         papers = root / "src/data/papers.json"
         papers.parent.mkdir(parents=True)
         main.save(papers, [{"code": "https://github.com/b/project"}, {}, {"code": "https://other.com/c/d"}])
-        for mock in (patch.object(main, "HERE", here), patch.dict(os.environ, GITHUB_TOKEN="test-only")):
+        self.summary = root / "summary.md"
+        for mock in (patch.object(main, "HERE", here),
+                     patch.dict(os.environ, GITHUB_TOKEN="test-only", GITHUB_STEP_SUMMARY=str(self.summary))):
             mock.start()
             self.addCleanup(mock.stop)
 
@@ -61,7 +65,8 @@ class RefreshTests(unittest.TestCase):
         with patch.object(main, "fetch", side_effect=responses) as fetch, patch("sys.stdout", new=StringIO()) as log:
             main.refresh(self.output)
             self.assertEqual(fetch.call_count, 3)
-            fetch.assert_any_call(URL)
+            fetch.assert_any_call(URL, main.PUBLIC_PROFILE_HEADERS)
+            self.assertNotIn("Authorization", main.PUBLIC_PROFILE_HEADERS)
             for owner in ("a", "b"):
                 fetch.assert_any_call(f"https://api.github.com/repos/{owner}/project",
                                       {"Accept": "application/vnd.github+json", "Authorization": "Bearer test-only"})
@@ -102,6 +107,46 @@ class RefreshTests(unittest.TestCase):
         result = self.run_offline(HTML, TimeoutError("test-only"), github("b/project", -1))
         self.assertEqual(result["github"], self.seed["github"])
         self.assertEqual(result["scholar"]["total"], 1234)
+
+    def test_scholar_403_report_and_no_repeat_request(self):
+        result = self.run_offline(HTTPError(URL, 403, "Denied", {}, None),
+                                  github("a/project", 35), github("b/project", 6))
+        self.assertEqual(result["scholar"], self.seed["scholar"])
+        self.assertEqual(result["github"]["a/project"]["stars"], 35)
+        report = self.summary.read_text()
+        self.assertIn("Kept last verified counts · 2023-01-01 · 9 citations", report)
+        self.assertIn("2/2", report)
+        self.assertNotIn("test-only", report)
+
+    def test_local_refresh_changes_only_scholar_and_skips_duplicates(self):
+        main.save(self.path, self.seed)
+        with patch.object(main, "fetch", return_value=HTML) as fetch, patch("sys.stdout", new=StringIO()):
+            self.assertTrue(sync_scholar.update(self.output))
+            fetch.assert_called_once_with(URL, main.PUBLIC_PROFILE_HEADERS)
+            data = json.loads(self.path.read_text())
+            self.assertEqual(data["github"], self.seed["github"])
+            self.assertEqual(data["scholar"]["total"], 1234)
+            self.assertEqual(json.loads(self.legacy.read_text())["citedby"], 1234)
+            self.assertEqual(json.loads(self.badge.read_text())["message"], "1234")
+            before = self.legacy.read_bytes()
+            self.assertFalse(sync_scholar.update(self.output))
+            self.assertEqual(before, self.legacy.read_bytes())
+            main.save(self.badge, {"message": "8"})
+            self.assertTrue(sync_scholar.update(self.output))
+            self.assertEqual(json.loads(self.badge.read_text())["message"], "1234")
+
+    def test_local_rejects_incomplete_or_unrecognized_data_before_writing(self):
+        main.save(self.path, self.seed)
+        with patch.object(main, "fetch", return_value="Incomplete"), patch("sys.stdout", new=StringIO()):
+            with self.assertRaisesRegex(SystemExit, "Could not verify"):
+                sync_scholar.update(self.output)
+        self.assertEqual(json.loads(self.path.read_text()), self.seed)
+        self.assertEqual(list(self.output.iterdir()), [self.path])
+        self.seed["scholar"]["profile"] = "other"
+        main.save(self.path, self.seed)
+        with patch.object(main, "fetch") as fetch, self.assertRaisesRegex(SystemExit, "Unrecognized"):
+            sync_scholar.update(self.output)
+        fetch.assert_not_called()
 
     def test_total_failure_writes_nothing(self):
         main.save(self.path, self.seed)
